@@ -37,7 +37,7 @@ export const twinIdentity = {
       title: "Applications Specialist",
       place: "Designfusion Inc.",
       paragraphs: [
-        "I started in customer applications and equipment troubleshooting, then took on nesting and end-to-end production. With Markforged Metal X, that meant working from application evaluation, design for additive manufacturing, and slicing through printing, washing, and sintering, as well as helping customers with installation and training. I also worked with Markforged CFR, Formlabs resin and SLS, and Bambu FDM. My HP MJF field-service training gave me a chance to help with installations and on-site recovery.",
+        "I took on production and supplier coordination alongside customer applications in 2021, and was leading people before my formal promotion to Production Manager in July 2026. That work included equipment troubleshooting, nesting, and running jobs end to end. With Markforged Metal X, I worked from application evaluation, design for additive manufacturing, and slicing through printing, washing, and sintering, as well as helping customers with installation and training. I also worked with Markforged CFR, Formlabs resin and SLS, and Bambu FDM. My HP MJF field-service training gave me a chance to help with installations and on-site recovery.",
       ],
     },
     {

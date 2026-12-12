@@ -64,7 +64,7 @@ test("static Next.js portfolio routes", { timeout: 90_000 }, async () => {
       ["/projects", "Ideas I’m testing"],
       ["/projects/utilityops-readiness", "synthetic work-order examples"],
       ["/projects/rolodex", "record text, links, PDFs"],
-      ["/about", "What a clean demo misses"],
+      ["/about", "For the love of learning"],
       ["/twin.md", "This is an AI representation"],
       ["/llms.txt", "Professional profile"],
       ["/robots.txt", "OAI-SearchBot"],

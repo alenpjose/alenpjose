@@ -107,7 +107,7 @@ export const workEntries: WorkEntry[] = [
         paragraphs: [
           "When a print defect or machine error occurred, technicians could not always determine which machine or build had produced the part, who had started it, or what recent errors and maintenance activity were associated with the equipment. The goal was to preserve enough history to investigate a problem before it created further loss.",
           "I built a SharePoint framework that links print history and machine use with errors, maintenance, and technician actions. Staff can scan a QR code at the equipment to record an event where it happens. Later, a technician investigating a defect can follow that history back to the build and check the machine before making more parts.",
-          "The framework relies on structured records, manual entry, filtering, and human investigation. It does not use AI or claim predictive maintenance. A future improvement would connect it with the order-tracking system through available APIs so relevant action points can be created automatically.",
+          "The framework relies on structured manual entry, filtering, and human investigation. It does not use AI or claim predictive maintenance.",
         ],
       },
     ],
@@ -131,9 +131,8 @@ export const workEntries: WorkEntry[] = [
       {
         paragraphs: [
           "I built Slip Maker to cut the time it took to turn a purchase order and part files into a production document. The floor still needed a chance to catch errors before anyone used the slip to make parts.",
-          "The tool accepts purchase-order sheets and STL files. A locally hosted Llama 3.2 model running through Ollama extracts relevant order information from the purchase order. Ordinary code generates part thumbnails, structures the information, and produces a printable Excel document after manual confirmation or correction.",
-          "The design limits the language model to extraction because purchase orders vary, while the production document needs a consistent structure and a clear review step. Deterministic code handles document generation, and staff confirm or correct extracted fields before use. AI coding assistance supported implementation and Windows packaging.",
-          "During use with French documents, the model occasionally placed part-level information in the wrong column or misread quantity information. A manual override was added so production staff could correct the output before generating the document. The tool reduced normal preparation time from approximately 20 minutes to approximately 2 minutes per document, including review and correction.",
+          "The tool accepts purchase-order sheets and STL files. Because purchase-order formats vary, I use a locally hosted Llama 3.2 model running through Ollama to extract the order details. Deterministic code generates part thumbnails and structures the information. Staff review the extracted fields and can correct them manually before the tool generates a printable Excel document. AI coding assistance supported implementation and Windows packaging.",
+          "The review mattered on French purchase orders, where the model occasionally put part-level details in the wrong column or misread quantities. In normal use, preparation went from roughly 20 minutes to 2 minutes per document, including review.",
           "Slip Maker was used by production-floor staff and temporarily supported the digital shop-traveller workflow before the broader production platform replaced that function. It remains available when the document-generation need occurs.",
         ],
       },
