@@ -12,14 +12,14 @@ function sections(body: ContentSection[]): string[] {
   return body.flatMap((section) => [
     ...(section.heading ? [`#### ${plain(section.heading)}`] : []),
     ...(section.paragraphs ?? []).map(plain),
-    ...(section.questions?.length ? [section.questions.map((question) => `- ${plain(question)}`).join("\n")] : []),
+    ...(section.bullets?.length ? [section.bullets.map((bullet) => `- ${plain(bullet)}`).join("\n")] : []),
   ]);
 }
 
 function entryBody(entry: WorkEntry | ProjectEntry): string[] {
   return [
     plain(entry.summary),
-    ...("role" in entry ? [`**My role:** ${plain(entry.role)}`] : []),
+    ...("role" in entry ? [`**Role and scope:** ${plain(entry.role)}`] : []),
     `**Evidence:** ${plain(entry.evidenceLevel)}`,
     ...("confidentialityNote" in entry && entry.confidentialityNote ? [`**Evidence boundary:** ${plain(entry.confidentialityNote)}`] : []),
     `**AI involvement:** ${plain(entry.aiInvolvement)}`,
@@ -43,11 +43,11 @@ export function renderTwin(date: string, heuristics = twinHeuristics): string {
     identity.rules.map((rule) => `- ${plain(rule)}`).join("\n"),
     "## Summary",
     identity.role,
-    ...identity.homeIntro.map(plain),
+    plain(identity.homeIntro),
     ...identity.homeProgression.map(plain),
     "## Role progression",
     ...identity.progression.flatMap((role) => [
-      `### ${plain(role.title)}`, `${plain(role.date)} · ${plain(role.place)}`, ...role.paragraphs.map(plain),
+      `### ${plain(role.title)}`, `${plain(role.date)} · ${plain(role.place)}`, ...sections([role]),
     ]),
     "## Professional case studies",
     ...workEntries.flatMap((entry) => [`### ${plain(entry.title)}`, `**Status:** ${plain(entry.status)}`, ...entryBody(entry)]),
@@ -68,7 +68,7 @@ export function renderTwin(date: string, heuristics = twinHeuristics): string {
 export function renderLlms(): string {
   const { name, homeIntro, contact } = twinIdentity;
   return [
-    `# ${name}`, homeIntro[0], "## Profile and portfolio",
+    `# ${name}`, homeIntro, "## Profile and portfolio",
     `- [Professional profile](${contact.site}/twin.md)`,
     `- [Work](${contact.site}/work)`,
     `- [Projects](${contact.site}/projects)`,

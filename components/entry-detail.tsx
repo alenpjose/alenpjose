@@ -1,9 +1,28 @@
 import { EntryMedia } from "./entry-media";
+import type { ReactNode } from "react";
 import type { ProjectEntry, WorkEntry } from "@/content/types";
 
-export function EntryDetail({ entry }: { entry: WorkEntry | ProjectEntry }) {
+export function EntryDetail({ entry, leadArtifact }: { entry: WorkEntry | ProjectEntry; leadArtifact?: ReactNode }) {
   const confidentialityNote =
     "confidentialityNote" in entry ? entry.confidentialityNote : undefined;
+  const facts = (
+    <dl className="detail-facts">
+      {"role" in entry && (
+        <div>
+          <dt>Role and scope</dt>
+          <dd>{entry.role}</dd>
+        </div>
+      )}
+      <div>
+        <dt>Evidence</dt>
+        <dd>{entry.evidenceLevel}</dd>
+      </div>
+      <div>
+        <dt>AI involvement</dt>
+        <dd>{entry.aiInvolvement}</dd>
+      </div>
+    </dl>
+  );
 
   return (
     <>
@@ -11,39 +30,26 @@ export function EntryDetail({ entry }: { entry: WorkEntry | ProjectEntry }) {
         <p className="eyebrow">{entry.status}</p>
         <h1>{entry.title}</h1>
         <p className="lede">{entry.summary}</p>
-        <dl className="detail-facts">
-          {"role" in entry && (
-            <div>
-              <dt>My role</dt>
-              <dd>{entry.role}</dd>
-            </div>
-          )}
-          <div>
-            <dt>Evidence</dt>
-            <dd>{entry.evidenceLevel}</dd>
-          </div>
-          <div>
-            <dt>AI involvement</dt>
-            <dd>{entry.aiInvolvement}</dd>
-          </div>
-        </dl>
+        {!leadArtifact && facts}
       </header>
 
-      {entry.media && <EntryMedia media={entry.media} />}
+      {leadArtifact ? <>{leadArtifact}{facts}</> : entry.media && <EntryMedia media={entry.media} />}
 
       <div className="detail-body">
         {entry.sections.map((section, index) => (
           <section key={`${section.heading ?? "introduction"}-${index}`}>
             {section.heading && <h2>{section.heading}</h2>}
             {section.paragraphs?.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-            {section.questions && (
-              <ul className="question-list">
-                {section.questions.map((question) => <li key={question}>{question}</li>)}
+            {section.bullets && (
+              <ul className="content-bullets">
+                {section.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}
               </ul>
             )}
           </section>
         ))}
       </div>
+
+      {leadArtifact && entry.media && <EntryMedia media={entry.media} />}
 
       {(confidentialityNote || entry.currentLimits || entry.nextTest) && (
         <aside className="limits-panel">

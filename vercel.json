@@ -1,5 +1,10 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "git": {
+    "deploymentEnabled": {
+      "codex/erp-portfolio-review": false
+    }
+  },
   "headers": [
     {
       "source": "/twin.md",

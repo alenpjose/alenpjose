@@ -12,7 +12,7 @@ export const projectEntries: ProjectEntry[] = [
     topics: ["Retrieval", "Deterministic checks", "Citations", "Human review"],
     evidenceLevel: "Public repository using synthetic demonstration data",
     aiInvolvement:
-      "I defined the problem, data flow, examples, and tests. AI assistance contributed substantially to the architecture and code.",
+      "Role covered problem definition, data flow, examples, and test design. AI assistance contributed substantially to the architecture and code.",
     revisionDate: "2026-08-30",
     currentLimits:
       "This is not a deployed utility platform and does not demonstrate utility-industry operating experience.",
@@ -33,9 +33,9 @@ export const projectEntries: ProjectEntry[] = [
       {
         paragraphs: [
           "UtilityOps was created to test an idea about what AI could contribute in an operational environment. It does not come from professional utility-industry experience and is not presented as a deployed utility platform.",
-          "I defined the problem, data flow, synthetic work-order examples, and test cases. AI assistance contributed substantially to the technical architecture and code. The application examines indexed records, applies deterministic checks where known rules can answer the question, and uses retrieved information with a language model where notes or document context require interpretation.",
+          "The workflow uses deterministic checks where the requirements are explicit. When an answer depends on notes or other document context, the application retrieves relevant information for the language model to interpret. Synthetic work-order examples put both paths to the test, including cases where an important blocker was buried in the source material.",
           "The demonstration used external model services because the data was synthetic and stronger indexing was needed than the local models available to me could provide. Testing included three distinct work-order cases, including one with a less obvious blocker embedded in the source documents that the system needed to identify.",
-          "The project helped me work with retrieval, embeddings, structured answers, citations, deterministic validation, context limits, and hallucination risk. Prompt changes, repeated extraction tests, deterministic loops where possible, and removal of unnecessary context were used to improve output behaviour.",
+          "Development covered retrieval, embeddings, structured answers, citations, deterministic validation, context limits, and hallucination risk. Prompt changes, repeated extraction tests, deterministic loops where possible, and removal of unnecessary context were used to improve output behaviour.",
           "UtilityOps is available in a public GitHub repository with instructions for running it. It is currently paused. A meaningful next step would be a more deliberate evaluation set that measures whether blockers, supporting sources, and readiness decisions are identified consistently.",
         ],
       },
@@ -66,9 +66,9 @@ export const projectEntries: ProjectEntry[] = [
     sections: [
       {
         paragraphs: [
-          "Rolodex began with a problem I repeatedly noticed in digital media: ideas and interesting material accumulate without an effective way to connect or develop them. The project is intended for people who want a central repository for ideas, resources, and the relationships between them.",
+          "Rolodex addresses a recurring problem in digital media: ideas and interesting material accumulate without an effective way to connect or develop them. The project is intended for people who want a central repository for ideas, resources, and the relationships between them.",
           "The current MVP can record text, links, PDFs, documents, and images. Users can search, share, attach items, cross-connect records, and fork instances. It is live on Vercel and has been shared with a small number of invited test users.",
-          "I defined and guided each function, interface element, page, and interaction. AI coding assistance produced much of the implementation. The functioning application does not currently use AI for search, summaries, or connections.",
+          "Project responsibility covered the functions, pages, and interactions, including how users move from collecting material to cross-referencing it. AI coding assistance produced much of the implementation. Search, summaries, and connections currently run without an AI feature.",
           "The data structure has been prepared with future AI-supported capabilities in mind, but AI integration will follow only after the codebase has stronger safety and robustness. Version one currently provides the intended core workflow.",
         ],
       },

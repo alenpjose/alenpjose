@@ -30,8 +30,8 @@ export function ProfessionalTwin() {
   return (
     <section className="page-section twin-section" id="professional-twin" aria-labelledby="twin-heading">
       <p className="eyebrow">Professional profile · Beta</p>
-      <h2 id="twin-heading">Explore my work and approach with your AI.</h2>
-      <p className="lede">Ask about my professional experience, how I approach problems, and the evidence behind the work shown here. Explore how that experience relates to a role, including areas I am developing.</p>
+      <h2 id="twin-heading">Explore the professional profile with an AI assistant</h2>
+      <p className="lede">Ask how Alen’s experience, operating decisions, and areas of development relate to a role. The profile draws on the evidence documented in this portfolio.</p>
       <p>This is a beta feature. For ChatGPT, copy the full profile, open the assistant, then paste and send it. Claude opens with the prompt prefilled; use the full-copy option if it cannot read the website.</p>
       <div className="twin-copy-actions" aria-label="Copy options">
         <button className="button button-primary" type="button" onClick={copyPromptAndProfile}>Copy prompt + profile</button>

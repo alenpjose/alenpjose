@@ -19,29 +19,54 @@ export const twinIdentity = {
   ],
   contact: { email: "alenpjose@gmail.com", linkedin: "https://www.linkedin.com/in/alenpjose", site: "https://alenpjose.ca" },
   developmentArea: {
-    title: "Coding knowledge is an area I am developing",
-    body: "As I take on more software and AI work, I recognize that my coding knowledge needs to grow. I am addressing that through certificate courses, books, and AI-assisted learning. My projects give me practical opportunities to connect that learning with problems I want to solve.",
+    title: "Software development skills in progress",
+    body: "Coding skills are being developed through certificate courses, books, AI-assisted learning, and projects that apply those skills to practical problems.",
   },
-  // Existing published copy is moved here verbatim and shared with the pages.
-  homeIntro: [
-  "I am an additive manufacturing production leader who translates shop-floor constraints and customer requirements into clear system needs. My work connects operating judgment with process improvement, software, automation, and a developing practical knowledge of AI systems.",
-  "My engineering background helps me understand customer requirements and translate technical conversations efficiently. Experience in application discovery, DFAM, equipment service, and production has taught me how a design decision, machine setup, process choice, or handling method can affect the result."
-],
+  homeIntro: "Accountable for production, quality, and delivery across multiple additive technologies, with responsibility for supplier schedule alignment and the systems used on the shop floor.",
   homeProgression: [
-  "I joined Designfusion as an Applications Specialist, working directly with additive equipment, customer applications, troubleshooting, and field service. That exposure developed into responsibility for nesting and end-to-end production, followed by production planning, staffing, quality, maintenance, materials, delivery recovery, and the systems used to control the work.",
-  "Today, I manage a multi-technology additive operation producing more than 50,000 parts in a typical year under my control. The responsibility extends beyond keeping printers running. It includes deciding what should be produced, how work should move, where risk needs to be addressed, and what information people need to make reliable decisions.",
-  "Software, automation, and AI have become useful extensions of that work. I use them when they fit the operating problem, while keeping production decisions deterministic and human-controlled where reliability and accountability matter."
-],
+    "At Designfusion, responsibility expanded from customer applications, equipment troubleshooting, and field service to nesting and end-to-end production. The operating scope grew to include planning, staffing, quality, maintenance, materials, delivery recovery, and the systems that support those decisions.",
+    "Software, automation, and AI support defined operating needs. Production decisions stay with the team, with deterministic controls where reliability and accountability require them.",
+  ],
   progression: [
-  { date: "July 2026 to present", title: "Production Manager", place: "Designfusion Inc.", paragraphs: ["The title is recent, but the responsibility developed over the preceding three years. I control production priorities and scheduling, staffing and shift planning, training, quality acceptance, maintenance and downtime, materials and inventory, and customer recovery or delivery commitments. Equipment and software purchases are recommended based on operating needs and approved by senior management.", "The operation produces more than 50,000 parts in a typical year under my control across multiple additive technologies. My responsibility is to put production plans in place, make sure they are followed, respond when conditions change, and improve the system when recurring problems expose a weakness."] },
-  { date: "January 2021 to June 2026", title: "Applications Specialist", place: "Designfusion Inc.", paragraphs: ["I began with customer applications and quickly took on equipment troubleshooting and upkeep. Approximately six months into the role, I began handling nesting and end-to-end production work. About one year in, I received HP MJF field-service training and began supporting installations and on-site equipment recovery.", "The role included application evaluation, DFAM, slicing, printing, washing, sintering, troubleshooting, customer training, and installation for Markforged Metal X, along with experience across HP MJF, Markforged CFR, Formlabs resin and SLS, and Bambu FDM."] },
-  { date: "January to April 2020", title: "Student Researcher", place: "ARIES Lab, Centennial College", paragraphs: ["At ARIES, I contributed to an aerospace-related DMLS research project using Altair Inspire. The work included technical documentation, topology-optimization support, checking FEA results against calculations, validation planning, and fixture or jig support.", "This introduced me to how software, engineering analysis, physical validation, and metal additive manufacturing come together in advanced applications."] },
-] satisfies { date: string; title: string; place: string; paragraphs: string[] }[],
+    {
+      date: "July 2026 to present",
+      title: "Production Manager",
+      place: "Designfusion Inc.",
+      paragraphs: [
+        "Responsible for production across multiple additive technologies. The role connects day-to-day priorities on the floor with supplier schedules, customer commitments, and decisions about where to allocate capacity when conditions change.",
+      ],
+      bullets: [
+        "Production scheduling, staffing, shift planning, and team training.",
+        "Quality acceptance, maintenance, materials, inventory, and delivery recovery.",
+        "Shop-floor systems ownership and equipment or software recommendations for senior management approval.",
+      ],
+    },
+    {
+      date: "January 2021 to June 2026",
+      title: "Applications Specialist",
+      place: "Designfusion Inc.",
+      paragraphs: [
+        "Work expanded from customer applications and equipment troubleshooting into nesting and end-to-end production. HP MJF field-service training added installations and on-site recovery to that remit, alongside customer training and application support.",
+      ],
+      bullets: [
+        "Markforged Metal X application evaluation, DFAM, slicing, printing, washing, sintering, troubleshooting, installation, and training.",
+        "Additional experience across HP MJF, Markforged CFR, Formlabs resin and SLS, and Bambu FDM.",
+      ],
+    },
+    {
+      date: "January to April 2020",
+      title: "Student Researcher",
+      place: "ARIES Lab, Centennial College",
+      paragraphs: [
+        "Supported aerospace-related DMLS research using Altair Inspire. The work connected topology optimization and FEA checks against hand calculations with technical documentation, physical validation planning, and fixture and jig support.",
+      ],
+    },
+  ],
   about: [
-  "Questions have driven humanity toward progress, and they have had the same effect on me as an individual. Learning, whether it is needed to adapt, improve, correct, or absorb something unfamiliar, remains a basic driver of progress.",
-  "When I encounter something I do not understand, I begin by identifying the gaps. This often means taking apart assumptions, understanding what is missing, and rebuilding the pieces into a clearer view of the whole. Making a tool run is useful, but understanding why it works, where it fails, and when it should not be used matters more.",
-  "My mechanical-engineering background shaped how I approach physical systems and technical requirements. Additive manufacturing connected that foundation with design, materials, equipment, post-processing, production planning, customer education, and operating judgment. Software and AI are becoming additional ways to work on those systems, not replacements for understanding them.",
-  "It is easy for a documented process to drift away from the way work is actually performed. I try to identify those points through observation and introspection, then improve the system recursively until it reflects the real flow. That approach applies to machines, workflows, people, and organizations."
+  "Unfamiliar work starts with identifying what is known, what remains uncertain, and what evidence would change the decision.",
+  "That means testing assumptions and understanding why a tool works, where it fails, and where its use is appropriate before making it part of an operating process.",
+  "Mechanical engineering provides a basis for translating technical requirements into decisions about design, materials, equipment, and post-processing. Those decisions shape the production plan and help explain to a customer what to expect from a process. They also give the team a way to evaluate whether software or AI would address a specific operating need.",
+  "When a documented process diverges from daily practice, observing the work can show which constraint the procedure missed. That evidence helps the team adjust the system to reflect the production workflow."
 ],
   credentials: [
   ["Bachelor of Engineering, Mechanical Engineering", "MG University · WES Canadian equivalency"],

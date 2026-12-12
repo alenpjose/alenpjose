@@ -11,7 +11,7 @@ const links = [
   { href: "/about", label: "About" },
 ];
 
-export function SiteHeader() {
+export function SiteHeader({ showWriting }: { showWriting: boolean }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
 
@@ -41,7 +41,7 @@ export function SiteHeader() {
           className={`primary-navigation${open ? " is-open" : ""}`}
           aria-label="Primary navigation"
         >
-          {links.map((link) => (
+          {(showWriting ? [...links, { href: "/writing", label: "Writing" }] : links).map((link) => (
             <Link
               key={link.href}
               href={link.href}

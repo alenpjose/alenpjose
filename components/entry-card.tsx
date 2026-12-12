@@ -7,6 +7,7 @@ export function EntryCard({
   summary,
   topics,
   note,
+  heading: Heading = "h2",
 }: {
   href?: string;
   eyebrow: string;
@@ -14,11 +15,12 @@ export function EntryCard({
   summary: string;
   topics: string[];
   note?: string;
+  heading?: "h2" | "h3";
 }) {
   const content = (
     <>
       <p className="card-eyebrow">{eyebrow}</p>
-      <h2>{title}</h2>
+      <Heading>{title}</Heading>
       <p>{summary}</p>
       {note && <p className="card-note">{note}</p>}
       <ul className="topic-list" aria-label="Topics">

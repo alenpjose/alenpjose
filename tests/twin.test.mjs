@@ -19,7 +19,8 @@ test("generated profile preserves approved evidence, boundaries, and all entries
     assert.equal(markdown.split(`\n### ${entry.title}\n`).length - 1, 1, entry.slug);
     for (const field of [entry.summary, entry.evidenceLevel, entry.aiInvolvement, entry.currentLimits, entry.nextTest, entry.confidentialityNote, entry.role].filter(Boolean)) assert.ok(markdown.includes(field), entry.slug);
     for (const section of entry.sections) {
-      for (const paragraph of [...(section.paragraphs ?? []), ...(section.questions ?? [])]) assert.ok(markdown.includes(paragraph));
+      for (const paragraph of section.paragraphs ?? []) assert.ok(markdown.includes(paragraph));
+      for (const bullet of section.bullets ?? []) assert.ok(markdown.includes(`- ${bullet}`));
     }
   }
   for (const project of projectEntries) assert.ok(markdown.includes(`### ${project.title}\n\n**${project.status}**`));

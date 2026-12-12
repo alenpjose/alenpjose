@@ -10,7 +10,14 @@ export type Media = {
 export type ContentSection = {
   heading?: string;
   paragraphs?: string[];
-  questions?: string[];
+  bullets?: string[];
+};
+
+export type Article = {
+  slug: string;
+  title: string;
+  takeaway: string;
+  sections: ContentSection[];
 };
 
 export type WorkEntry = {
