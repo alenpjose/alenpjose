@@ -50,8 +50,10 @@ export const twinIdentity = {
     },
   ],
   about: [
-    "When I built Slip Maker, the question I kept coming back to was how the floor would catch an error before it reached production. Some French-language purchase orders made that concrete. The model could misread a quantity or put a detail in the wrong column, so I added a way for staff to correct the fields before generating the slip.",
-    "That’s where my mechanical engineering background shows up in the software I build. A sample part tells me something a drawing alone can’t, and a purchase order that breaks the extraction tells me something a clean demo won’t. I like finding those limits early, while there’s still room to change the process.",
+    "Questions have driven humanity toward progress, and they have had the same effect on me as an individual. Learning, whether it is needed to adapt, improve, correct, or absorb something unfamiliar, remains a basic driver of progress.",
+    "When I encounter something I do not understand, I begin by identifying the gaps. This often means taking apart assumptions, understanding what is missing, and rebuilding the pieces into a clearer view of the whole. Making a tool run is useful, but understanding why it works, where it fails, and when it should not be used matters more.",
+    "My mechanical-engineering background shaped how I approach physical systems and technical requirements. Additive manufacturing connected that foundation with design, materials, equipment, post-processing, production planning, customer education, and operating judgment. Software and AI are becoming additional ways to work on those systems, not replacements for understanding them.",
+    "It is easy for a documented process to drift away from the way work is actually performed. I try to identify those points through observation and introspection, then improve the system recursively until it reflects the real flow. That approach applies to machines, workflows, people, and organizations.",
   ],
   credentials: [
   ["Bachelor of Engineering, Mechanical Engineering", "MG University · WES Canadian equivalency"],
