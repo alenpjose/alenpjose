@@ -2,13 +2,50 @@ import type { WorkEntry } from "./types";
 
 export const workEntries: WorkEntry[] = [
   {
+    slug: "production-workflow-control",
+    title: "Leading a manufacturing ERP rollout",
+    summary:
+      "At shift change, the next person needed to know which jobs had moved, what was due first, and which parts had to be printed again. The answers could be in an email, a spreadsheet, a paper note, or a phone call. I wanted the next shift to be able to pick up an order without having to piece its history together.",
+    cardSummary: "What needs to follow an order from one shift to the next? That question shaped the move to Phasio.",
+    status: "Deployed production system",
+    role: "ERP selection, rollout, and ongoing production workflow ownership",
+    featured: true,
+    topics: ["Manufacturing ERP", "Phasio", "Shop-floor visibility", "Workflow adoption"],
+    evidenceLevel: "ERP workflow and job dashboard used in production",
+    aiInvolvement: "I used AI-assisted coding on an earlier workflow prototype.",
+    revisionDate: "2026-12-11",
+    media: {
+      kind: "video",
+      src: "/assets/control-system-walkthrough.mp4",
+      poster: "/assets/control-system-poster.jpg",
+      alt: "Sanitized walkthrough of the earlier additive manufacturing workflow prototype",
+      caption: "Earlier workflow prototype. Sanitized walkthrough with demonstration records.",
+    },
+    sections: [
+      {
+        heading: "What I tried before choosing Phasio",
+        paragraphs: [
+          "I mapped how an order moved through production and what people needed to know at each step. Then I put a SharePoint pilot into daily use on the floor. That gave me something to evaluate against: could we link records, keep job status current, and leave the next shift enough detail to carry on? I used what we learned in production to compare platforms and chose Phasio.",
+          "I configured the workflow, migrated the production information it needed, and led documentation and training with the floor team. I stayed responsible for the workflow after the rollout, when it had to hold up to real changes in deadlines and priorities.",
+        ],
+      },
+      {
+        heading: "What changed on the floor",
+        paragraphs: [
+          "The incoming shift could pick up from a recorded handover with order conversations in one place. The team could group parts for nesting by deadline and send scrapped parts back into the print queue so reprints could be planned alongside the rest of the work.",
+          "I built a dashboard that pulls live job data from Phasio through its API. The floor team can use it to prioritize jobs and decide where to put people without opening the ERP. The team still makes the schedule.",
+        ],
+      },
+    ],
+  },
+  {
     slug: "additive-application-judgment",
     title: "Additive application judgment",
     summary:
-      "Understanding the operating problem, establishing realistic expectations, and connecting design, process, material, and production decisions.",
+      "Warping in an assembly-line part called for changes to the print setup and a closer look at whether HP MJF could do the job.",
     status: "Professional practice",
     role: "Application discovery, technical direction, DFAM, validation, and production planning",
-    featured: true,
+    featured: false,
     topics: ["Application discovery", "DFAM", "Process selection", "Production planning"],
     evidenceLevel: "Generalized professional experience",
     confidentialityNote:
@@ -18,15 +55,15 @@ export const workEntries: WorkEntry[] = [
     sections: [
       {
         paragraphs: [
-          "This case study explains how I approach additive applications and why access to a printer is not enough to create a successful result. The goal is to show the judgment involved in understanding an application, selecting a suitable process, guiding the design, and developing a production plan that can be repeated reliably.",
-          "I begin by understanding the problem from mechanical, logistical, and financial perspectives. This helps narrow the technology and material requirements before design decisions become fixed. Customers do not always explain the full application context or the assumptions behind a request, so I use formally trained SPIN Selling methods and technical investigation to bring the important factors forward.",
+          "Additive application decisions start with the operating requirements. Process and material selection, design direction, and a repeatable production plan follow from those requirements.",
+          "I start by asking where the part will be used, how it will be handled, and what the customer can spend. SPIN Selling training helps me ask better questions, and the engineering work helps test the answers. Once we know how the part needs to perform, we can decide what to check on a sample and what needs to change in the design.",
           "Once a process is selected, DFAM becomes critical. Designers need to understand how their requirements translate into a physical part and where the selected technology has strengths or limitations. Sample parts and concept validation help establish a baseline for expectations, particularly when someone is comparing additive results with traditional manufacturing or an earlier experience with entry-level FDM.",
           "Technical direction and the production plan matter because the printer alone does not determine the outcome. As in traditional manufacturing, build setup, orientation, nesting, support strategy, processing, cleaning, finishing, handling, and inspection can affect the result in different ways.",
         ],
       },
       {
-        heading: "Questions I consider",
-        questions: [
+        heading: "Production readiness checks",
+        bullets: [
           "Can the design be nested, supported, washed, sintered, cured, or finished reliably?",
           "Which dimensions or surfaces require inspection?",
           "How will material behaviour affect the result?",
@@ -38,41 +75,8 @@ export const workEntries: WorkEntry[] = [
         heading: "A generalized application example",
         paragraphs: [
           "Across several manufacturing applications, customers had initially limited their options because earlier FDM experience shaped what they expected from additive manufacturing. In one recurring type of assembly-line application, warping and dimensional problems were caused by a combination of technology selection, design gaps, and print setup.",
-          "I helped improve the existing FDM application temporarily through print optimization, then facilitated evaluation of HP MJF through concept validation, design input, sample production, and continued customer education. The customer helped clarify the operating requirements and the assumptions behind the original decision. My production team executed the plan developed for the application.",
+          "I helped stabilize the existing FDM application by adjusting the print setup, then guided the evaluation of HP MJF through design input and sample builds. Working through those samples with the customer helped clarify the operating requirements and gave the production team a revised plan it could carry out.",
           "The result was a more successful part and a transition away from a project that was close to being abandoned. Improved confidence in the application also supported wider consideration of additive manufacturing.",
-        ],
-      },
-    ],
-  },
-  {
-    slug: "production-workflow-control",
-    title: "Production workflow control",
-    summary:
-      "Mapping production requirements, validating them through working tools, and leading selection and deployment of a suitable operating platform.",
-    status: "Deployed workflow",
-    role: "Workflow mapping, system design, evaluation, configuration, migration, training, and ownership",
-    featured: false,
-    topics: ["Production systems", "Phasio", "SharePoint", "Workflow design"],
-    evidenceLevel: "Deployed professional system",
-    confidentialityNote:
-      "The public description remains intentionally high-level because the detailed workflow reflects internal company operations.",
-    aiInvolvement:
-      "AI-assisted coding supported prototype development. No language model controlled or interpreted the production workflow.",
-    revisionDate: "2026-09-12",
-    media: {
-      kind: "video",
-      src: "/assets/control-system-walkthrough.mp4",
-      poster: "/assets/control-system-poster.jpg",
-      alt: "Reconstructed additive manufacturing control system walkthrough",
-      caption: "Interface reconstruction using non-sensitive demonstration records",
-    },
-    sections: [
-      {
-        paragraphs: [
-          "As production grew, managing orders through email, phone calls, pen-and-paper notes, and Excel became increasingly difficult. The goal of this work was to understand what information production needed, how records should relate, and which system could support the workflow without losing the operating detail required on the floor.",
-          "I mapped the workflow and designed the information model, record relationships, status logic, user needs, and rollout approach. A SharePoint-based system was used in production and became a practical benchmark for understanding what the operation required. AI coding tools also helped me explore how the workflow could be represented in a web application. AI was used to plan and create that prototype, not to make production decisions.",
-          "The production workflow remained deterministic and human-controlled. The systems were used to validate requirements before available platforms were compared. I researched the options, selected Phasio as the suitable platform, configured it, migrated the required information, trained the production department, led the rollout, and retained ownership of how the process was used.",
-          "The deployed system made part tracking more efficient, centralized order-level communication, improved shift handovers through recorded information, and made nesting more reliable by organizing parts around deadlines and returning scrapped parts to the print queue.",
         ],
       },
     ],
@@ -81,7 +85,7 @@ export const workEntries: WorkEntry[] = [
     slug: "maintenance-error-traceability",
     title: "Maintenance and error traceability",
     summary:
-      "Connecting machine use, print history, errors, maintenance, and technician actions so defects can be traced before they create further loss.",
+      "When a defect turns up, can the next technician trace it back to the build and see what had been happening on that machine?",
     status: "Operational framework",
     role: "System design, SharePoint implementation, rollout, and production ownership",
     featured: false,
@@ -102,9 +106,8 @@ export const workEntries: WorkEntry[] = [
       {
         paragraphs: [
           "When a print defect or machine error occurred, technicians could not always determine which machine or build had produced the part, who had started it, or what recent errors and maintenance activity were associated with the equipment. The goal was to preserve enough history to investigate a problem before it created further loss.",
-          "I designed and built a connected SharePoint framework covering print history, machine use, error events, maintenance history, and technician actions. QR-linked entry allowed production-floor personnel to record information at the relevant equipment. The system is used across the production floor.",
-          "If a part is found to have a print defect, technicians can trace it back to the machine and build associated with it. That history allows the equipment to be checked before the same condition affects more parts. The system supports faster investigation and better use of material and production time.",
-          "The framework relies on structured records, manual entry, filtering, and human investigation. It does not use AI or claim predictive maintenance. A future improvement would connect it with the order-tracking system through available APIs so relevant action points can be created automatically.",
+          "I built a SharePoint framework that links print history and machine use with errors, maintenance, and technician actions. Staff can scan a QR code at the equipment to record an event where it happens. Later, a technician investigating a defect can follow that history back to the build and check the machine before making more parts.",
+          "The framework relies on structured manual entry, filtering, and human investigation. It does not use AI or claim predictive maintenance.",
         ],
       },
     ],
@@ -113,7 +116,7 @@ export const workEntries: WorkEntry[] = [
     slug: "slip-maker",
     title: "Slip Maker",
     summary:
-      "A bounded local-LLM workflow that turns purchase-order information and part files into a reviewed, printable production document.",
+      "Turning purchase orders into production slips took time. I wanted a faster first draft that staff could check before using it on the floor.",
     status: "Working internal tool",
     role: "Workflow design, implementation, testing, packaging, and rollout",
     featured: false,
@@ -127,10 +130,9 @@ export const workEntries: WorkEntry[] = [
     sections: [
       {
         paragraphs: [
-          "Slip Maker was built to reduce the time required to create a production document from purchase-order information and part files. The workflow needed to be faster without allowing model output to move directly into production without review.",
-          "The tool accepts purchase-order sheets and STL files. A locally hosted Llama 3.2 model running through Ollama extracts relevant order information from the purchase order. Ordinary code generates part thumbnails, structures the information, and produces a printable Excel document after manual confirmation or correction.",
-          "I designed and implemented the workflow. AI assistance contributed to writing the software and packaging it as a Windows executable. The application itself uses the language model only for bounded information extraction. Document generation, structure, user confirmation, and production decisions remain deterministic or human-controlled.",
-          "During use with French documents, the model occasionally placed part-level information in the wrong column or misread quantity information. A manual override was added so production staff could correct the output before generating the document. The tool reduced normal preparation time from approximately 20 minutes to approximately 2 minutes per document, including review and correction.",
+          "I built Slip Maker to cut the time it took to turn a purchase order and part files into a production document. The floor still needed a chance to catch errors before anyone used the slip to make parts.",
+          "The tool accepts purchase-order sheets and STL files. Because purchase-order formats vary, I use a locally hosted Llama 3.2 model running through Ollama to extract the order details. Deterministic code generates part thumbnails and structures the information. Staff review the extracted fields and can correct them manually before the tool generates a printable Excel document. AI coding assistance supported implementation and Windows packaging.",
+          "The review mattered on French purchase orders, where the model occasionally put part-level details in the wrong column or misread quantities. In normal use, preparation went from roughly 20 minutes to 2 minutes per document, including review.",
           "Slip Maker was used by production-floor staff and temporarily supported the digital shop-traveller workflow before the broader production platform replaced that function. It remains available when the document-generation need occurs.",
         ],
       },

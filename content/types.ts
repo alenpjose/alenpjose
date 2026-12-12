@@ -10,13 +10,21 @@ export type Media = {
 export type ContentSection = {
   heading?: string;
   paragraphs?: string[];
-  questions?: string[];
+  bullets?: string[];
+};
+
+export type Article = {
+  slug: string;
+  title: string;
+  takeaway: string;
+  sections: ContentSection[];
 };
 
 export type WorkEntry = {
   slug: string;
   title: string;
   summary: string;
+  cardSummary?: string;
   status: string;
   role: string;
   featured: boolean;

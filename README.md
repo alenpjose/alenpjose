@@ -39,7 +39,7 @@ The home-page section is marked beta and uses a copy-first handoff for ChatGPT. 
 
 `scripts/build-twin.ts` runs during `prebuild` and `predev` using Node 22's type stripping. It generates `public/twin.md` and `public/llms.txt`, which are ignored by Git and copied into the export. It reads only `content/work.ts`, `content/projects.ts`, and `content/twin.ts`; no résumé extraction or component parsing occurs at build time.
 
-The home intro and progression paragraphs originally lived in `app/page.tsx`; the role history in `app/work/page.tsx`; and the About prose and credentials in `app/about/page.tsx`. They now live, unchanged, in `twinIdentity` in `content/twin.ts`, shared by those pages and the generator. Work and project prose remains in its original typed modules. Alen separately approved correcting Odoo to Phasio in the workflow case study and updating its revision date.
+The operating scope, role history, About prose, and credentials live in `twinIdentity` in `content/twin.ts`, shared by the pages and the generator. Work and project prose lives in the corresponding typed modules. Alen approved identifying Phasio as the platform used in the manufacturing ERP rollout case study.
 
 Alen approved all six reasoning heuristics after the extract/interview review in this task: all six have extract support, five were refined through the interview, and one is extract-only. He separately approved the coding-development statement and requested evidence-grounded recruiter role-fit answers. Source identifiers and interview dates are recorded in comments; the raw extract is not stored here. The source extract's creation date was not supplied, so the comment records its receipt date instead. The renderer also supports an empty heuristic array.
 
@@ -56,6 +56,8 @@ Preview validation must distinguish opening/prefilling from fetching the canonic
 ## Content, résumé, and deployment
 
 Edit approved work and project content in the `content` directory rather than duplicating substantive copy inside route components. Public media belongs in `public/assets` and must be employer-approved or sanitized.
+
+Keep unpublished article source in `content/drafts/`. With `npm run dev`, open `/writing` to preview the index. Add approved articles to `publishedArticles` in `content/writing.ts` to enable the public index, article pages, and sitemap entries. Restart the development server after adding the first published article so Next.js registers the article route.
 
 The approved résumé is stored at `public/resume.pdf` and served directly from `/resume.pdf`. Replace that file with an approved PDF using the same repository filename, then verify the route and the visible download links on desktop and mobile.
 

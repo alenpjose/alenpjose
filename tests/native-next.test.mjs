@@ -1,9 +1,10 @@
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
 import { fileURLToPath } from "node:url";
-import { readdir } from "node:fs/promises";
+import { readFile, readdir } from "node:fs/promises";
 import test from "node:test";
 import { setTimeout as delay } from "node:timers/promises";
+import { publishedArticles } from "../content/writing.ts";
 
 const host = "127.0.0.1";
 const port = 43117;
@@ -54,13 +55,13 @@ test("static Next.js portfolio routes", { timeout: 90_000 }, async () => {
     await waitForServer(server, () => output);
 
     const routes = new Map([
-      ["/", "Additive manufacturing leadership"],
-      ["/work", "Work shaped by what production required"],
+      ["/", "Keeping additive production moving"],
+      ["/work", "Additive manufacturing operations"],
       ["/work/additive-application-judgment", "The printer alone does not determine"],
-      ["/work/production-workflow-control", "selected Phasio"],
-      ["/work/maintenance-error-traceability", "QR-linked entry"],
+      ["/work/production-workflow-control", "Leading a manufacturing ERP rollout"],
+      ["/work/maintenance-error-traceability", "scan a QR code"],
       ["/work/slip-maker", "Llama 3.2"],
-      ["/projects", "Projects used to test ideas"],
+      ["/projects", "Ideas I’m testing"],
       ["/projects/utilityops-readiness", "synthetic work-order examples"],
       ["/projects/rolodex", "record text, links, PDFs"],
       ["/about", "For the love of learning"],
@@ -70,6 +71,10 @@ test("static Next.js portfolio routes", { timeout: 90_000 }, async () => {
       ["/sitemap.xml", "https://alenpjose.ca/twin.md"],
       ["/google4320e5646f442af9.html", "google-site-verification: google4320e5646f442af9.html"],
     ]);
+    if (publishedArticles.length) {
+      routes.set("/writing", "Writing");
+      for (const { slug } of publishedArticles) routes.set(`/writing/${slug}`, "← Writing");
+    }
 
     const pages = (await readdir(new URL("../out/", import.meta.url), { recursive: true }))
       .map((path) => path.replaceAll("\\", "/"))
@@ -93,11 +98,49 @@ test("static Next.js portfolio routes", { timeout: 90_000 }, async () => {
     assert.match(versionedProfile.headers.get("content-type"), /^text\/plain\b/i);
     assert.equal(await versionedProfile.text(), await (await fetch(`${baseUrl}/twin.md`)).text());
 
+    const home = await (await fetch(baseUrl)).text();
+    assert.match(home, /href="\/work\/production-workflow-control">See the ERP rollout<\/a>/);
+    assert.match(home, /href="\/resume.pdf" download="Alen-P-Jose-Resume.pdf">Download résumé<\/a>/);
+    assert.ok(home.indexOf("Leading a manufacturing ERP rollout") < home.indexOf("UtilityOps Readiness"));
+
+    const erp = await (await fetch(`${baseUrl}/work/production-workflow-control`)).text();
+    const dashboard = erp.indexOf('<figure class="dashboard-reconstruction"');
+    const walkthroughCaption = erp.indexOf("<figcaption>Earlier workflow prototype.");
+    const walkthrough = erp.indexOf("<video");
+    const disclosures = erp.indexOf('<details class="case-evidence"');
+    assert.match(erp, /At shift change, the next person needed to know/);
+    assert.ok(dashboard > erp.indexOf("I built a dashboard that pulls live job data"));
+    assert.ok(dashboard < walkthroughCaption && walkthroughCaption < walkthrough && disclosures > walkthrough);
+
+    const sitemap = await (await fetch(`${baseUrl}/sitemap.xml`)).text();
+    assert.equal(sitemap.includes("https://alenpjose.ca/writing</loc>"), publishedArticles.length > 0);
+    for (const { slug } of publishedArticles) assert.ok(sitemap.includes(`https://alenpjose.ca/writing/${slug}</loc>`));
+    if (!publishedArticles.length) {
+      assert.doesNotMatch(home, /href="\/writing"/);
+      assert.equal((await fetch(`${baseUrl}/writing`)).status, 404);
+    }
+    const { powderBedBuildsDraft } = await import("../content/drafts/powder-bed-builds.ts").catch((error) => {
+      if (error.code !== "ERR_MODULE_NOT_FOUND") throw error;
+      return {};
+    });
+
+    if (powderBedBuildsDraft) {
+      assert.equal((await fetch(`${baseUrl}/writing/${powderBedBuildsDraft.slug}`)).status, 404);
+      const exportDirectory = new URL("../out/", import.meta.url);
+      const files = (await readdir(exportDirectory, { recursive: true })).filter((path) => /\.(?:html|js|txt|md|xml)$/.test(path));
+      const draftText = [powderBedBuildsDraft.slug, powderBedBuildsDraft.title, powderBedBuildsDraft.takeaway, ...powderBedBuildsDraft.sections.flatMap(({ paragraphs }) => paragraphs ?? [])];
+      for (const path of files) {
+        const contents = await readFile(new URL(path.replaceAll("\\", "/"), exportDirectory), "utf8");
+        for (const excerpt of draftText) assert.ok(!contents.includes(excerpt), `Draft content in ${path}`);
+      }
+    }
+
     const resume = await fetch(`${baseUrl}/resume.pdf`);
     assert.equal(resume.status, 200);
     assert.match(resume.headers.get("content-type") ?? "", /^application\/pdf\b/i);
-    const resumeHeader = Buffer.from(await resume.arrayBuffer()).subarray(0, 5).toString();
-    assert.equal(resumeHeader, "%PDF-");
+    const resumeBytes = Buffer.from(await resume.arrayBuffer());
+    assert.equal(resumeBytes.subarray(0, 5).toString(), "%PDF-");
+    assert.deepEqual(resumeBytes, await readFile(new URL("../public/resume.pdf", import.meta.url)));
 
     const settings = await fetch(`${baseUrl}/settings`);
     assert.equal(settings.status, 404);

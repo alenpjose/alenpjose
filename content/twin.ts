@@ -19,30 +19,42 @@ export const twinIdentity = {
   ],
   contact: { email: "alenpjose@gmail.com", linkedin: "https://www.linkedin.com/in/alenpjose", site: "https://alenpjose.ca" },
   developmentArea: {
-    title: "Coding knowledge is an area I am developing",
-    body: "As I take on more software and AI work, I recognize that my coding knowledge needs to grow. I am addressing that through certificate courses, books, and AI-assisted learning. My projects give me practical opportunities to connect that learning with problems I want to solve.",
+    title: "Software development skills in progress",
+    body: "Coding skills are being developed through certificate courses, books, AI-assisted learning, and projects that apply those skills to practical problems.",
   },
-  // Existing published copy is moved here verbatim and shared with the pages.
-  homeIntro: [
-  "I am an additive manufacturing production leader who translates shop-floor constraints and customer requirements into clear system needs. My work connects operating judgment with process improvement, software, automation, and a developing practical knowledge of AI systems.",
-  "My engineering background helps me understand customer requirements and translate technical conversations efficiently. Experience in application discovery, DFAM, equipment service, and production has taught me how a design decision, machine setup, process choice, or handling method can affect the result."
-],
-  homeProgression: [
-  "I joined Designfusion as an Applications Specialist, working directly with additive equipment, customer applications, troubleshooting, and field service. That exposure developed into responsibility for nesting and end-to-end production, followed by production planning, staffing, quality, maintenance, materials, delivery recovery, and the systems used to control the work.",
-  "Today, I manage a multi-technology additive operation producing more than 50,000 parts in a typical year under my control. The responsibility extends beyond keeping printers running. It includes deciding what should be produced, how work should move, where risk needs to be addressed, and what information people need to make reliable decisions.",
-  "Software, automation, and AI have become useful extensions of that work. I use them when they fit the operating problem, while keeping production decisions deterministic and human-controlled where reliability and accountability matter."
-],
+  profileSummary: "Alen manages additive manufacturing production at Designfusion, with responsibility for production, quality, delivery, supplier schedule alignment, and the systems used on the floor. His background spans applications, nesting, field service, and end-to-end production.",
   progression: [
-  { date: "July 2026 to present", title: "Production Manager", place: "Designfusion Inc.", paragraphs: ["The title is recent, but the responsibility developed over the preceding three years. I control production priorities and scheduling, staffing and shift planning, training, quality acceptance, maintenance and downtime, materials and inventory, and customer recovery or delivery commitments. Equipment and software purchases are recommended based on operating needs and approved by senior management.", "The operation produces more than 50,000 parts in a typical year under my control across multiple additive technologies. My responsibility is to put production plans in place, make sure they are followed, respond when conditions change, and improve the system when recurring problems expose a weakness."] },
-  { date: "January 2021 to June 2026", title: "Applications Specialist", place: "Designfusion Inc.", paragraphs: ["I began with customer applications and quickly took on equipment troubleshooting and upkeep. Approximately six months into the role, I began handling nesting and end-to-end production work. About one year in, I received HP MJF field-service training and began supporting installations and on-site equipment recovery.", "The role included application evaluation, DFAM, slicing, printing, washing, sintering, troubleshooting, customer training, and installation for Markforged Metal X, along with experience across HP MJF, Markforged CFR, Formlabs resin and SLS, and Bambu FDM."] },
-  { date: "January to April 2020", title: "Student Researcher", place: "ARIES Lab, Centennial College", paragraphs: ["At ARIES, I contributed to an aerospace-related DMLS research project using Altair Inspire. The work included technical documentation, topology-optimization support, checking FEA results against calculations, validation planning, and fixture or jig support.", "This introduced me to how software, engineering analysis, physical validation, and metal additive manufacturing come together in advanced applications."] },
-] satisfies { date: string; title: string; place: string; paragraphs: string[] }[],
+    {
+      date: "July 2026 to present",
+      title: "Production Manager",
+      place: "Designfusion Inc.",
+      paragraphs: [
+        "I plan production and staffing across several additive technologies and work with the team on shift coverage, training, and what to do when a job falls behind. I’m responsible for quality acceptance, maintenance, materials, and inventory as well as the systems we use to keep track of the work. When the floor needs new equipment or software, I make the recommendation for senior management to approve.",
+      ],
+    },
+    {
+      date: "January 2021 to June 2026",
+      title: "Applications Specialist",
+      place: "Designfusion Inc.",
+      paragraphs: [
+        "I took on production and supplier coordination alongside customer applications in 2021, and was leading people before my formal promotion to Production Manager in July 2026. That work included equipment troubleshooting, nesting, and running jobs end to end. With Markforged Metal X, I worked from application evaluation, design for additive manufacturing, and slicing through printing, washing, and sintering, as well as helping customers with installation and training. I also worked with Markforged CFR, Formlabs resin and SLS, and Bambu FDM. My HP MJF field-service training gave me a chance to help with installations and on-site recovery.",
+      ],
+    },
+    {
+      date: "January to April 2020",
+      title: "Student Researcher",
+      place: "ARIES Lab, Centennial College",
+      paragraphs: [
+        "I supported aerospace-related DMLS research using Altair Inspire. I worked on topology optimization and checked FEA results against hand calculations, alongside technical documentation, planning for physical validation, and work on fixtures and jigs.",
+      ],
+    },
+  ],
   about: [
-  "Questions have driven humanity toward progress, and they have had the same effect on me as an individual. Learning, whether it is needed to adapt, improve, correct, or absorb something unfamiliar, remains a basic driver of progress.",
-  "When I encounter something I do not understand, I begin by identifying the gaps. This often means taking apart assumptions, understanding what is missing, and rebuilding the pieces into a clearer view of the whole. Making a tool run is useful, but understanding why it works, where it fails, and when it should not be used matters more.",
-  "My mechanical-engineering background shaped how I approach physical systems and technical requirements. Additive manufacturing connected that foundation with design, materials, equipment, post-processing, production planning, customer education, and operating judgment. Software and AI are becoming additional ways to work on those systems, not replacements for understanding them.",
-  "It is easy for a documented process to drift away from the way work is actually performed. I try to identify those points through observation and introspection, then improve the system recursively until it reflects the real flow. That approach applies to machines, workflows, people, and organizations."
-],
+    "Questions have driven humanity toward progress, and they have had the same effect on me as an individual. Learning, whether it is needed to adapt, improve, correct, or absorb something unfamiliar, remains a basic driver of progress.",
+    "When I encounter something I do not understand, I begin by identifying the gaps. This often means taking apart assumptions, understanding what is missing, and rebuilding the pieces into a clearer view of the whole. Making a tool run is useful, but understanding why it works, where it fails, and when it should not be used matters more.",
+    "My mechanical-engineering background shaped how I approach physical systems and technical requirements. Additive manufacturing connected that foundation with design, materials, equipment, post-processing, production planning, customer education, and operating judgment. Software and AI are becoming additional ways to work on those systems, not replacements for understanding them.",
+    "It is easy for a documented process to drift away from the way work is actually performed. I try to identify those points through observation and introspection, then improve the system recursively until it reflects the real flow. That approach applies to machines, workflows, people, and organizations.",
+  ],
   credentials: [
   ["Bachelor of Engineering, Mechanical Engineering", "MG University · WES Canadian equivalency"],
   ["Mechanical Engineering Technology: Design", "Centennial College · High Honours"],
@@ -88,11 +100,4 @@ export const twinHeuristics: { title: string; body: string }[] = [
     title: "Finish the working behaviour before the polish",
     body: "Logic and artifact correctness come before UI polish. When the requested deliverable is a working system, a plan, mockup, or plausible demo is not completion. The intended workflow needs to run, pass its acceptance checks, and have the defects found during testing corrected. Those checks establish whether the work is ready to move on to presentation polish.",
   },
-];
-
-export const twinStarterQuestions = [
-  "What kinds of manufacturing problems has Alen worked on?",
-  "How does he approach improving a production process?",
-  "Where does AI fit into his manufacturing experience?",
-  "Why would his background be useful to a team like ours?",
 ];
