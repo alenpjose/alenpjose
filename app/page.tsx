@@ -3,7 +3,6 @@ import { EntryCard } from "@/components/entry-card";
 import { ProfessionalTwin } from "@/components/professional-twin";
 import { ResumeLink } from "@/components/resume-link";
 import { projectEntries } from "@/content/projects";
-import { twinIdentity } from "@/content/twin";
 import { workEntries } from "@/content/work";
 
 export default function Home() {
@@ -14,8 +13,8 @@ export default function Home() {
   return (
     <>
       <section className="home-hero page-section">
-        <h1>Additive manufacturing operations leadership</h1>
-        <p className="lede">{twinIdentity.homeIntro}</p>
+        <h1>Keeping additive production moving</h1>
+        <p className="lede">I run additive manufacturing production at Designfusion. Keeping a delivery on track often means lining up what we can build with what a supplier can deliver. Problems like that got me building tools for the shop floor.</p>
         <div className="button-row">
           <Link className="button button-primary" href={flagshipHref}>See the ERP rollout</Link>
           <ResumeLink className="button button-secondary">Download résumé</ResumeLink>
@@ -25,33 +24,17 @@ export default function Home() {
       <section className="page-section selected-work" aria-labelledby="selected-work-heading">
         <h2 id="selected-work-heading">Selected work</h2>
         <div className="card-grid">
-          <EntryCard href={flagshipHref} eyebrow={featuredWork.status} title={featuredWork.title} summary={featuredWork.summary} topics={featuredWork.topics} heading="h3" />
+          <EntryCard href={flagshipHref} eyebrow={featuredWork.status} title={featuredWork.title} summary="Before I chose an ERP, I put a smaller system to work on the floor to see what held up across shifts." topics={featuredWork.topics} heading="h3" />
           <EntryCard href={`/projects/${featuredProject.slug}`} eyebrow={featuredProject.status} title={featuredProject.title} summary={featuredProject.summary} topics={featuredProject.topics} heading="h3" />
         </div>
       </section>
 
       <ProfessionalTwin />
 
-      <section className="page-section two-column-intro">
-        <div>
-          <h2>From applications to production leadership</h2>
-        </div>
-        <div className="prose-stack">
-          {twinIdentity.homeProgression.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-          <Link className="text-link" href="/work">Explore the work →</Link>
-        </div>
-      </section>
-
-      <section className="page-section">
-        <h2>Operating approach</h2>
-        <p>Identify gaps, test assumptions, and use the evidence to improve how the work is done.</p>
-        <Link className="text-link" href="/about">More about the approach →</Link>
-      </section>
-
       <section className="contact-band page-section" id="contact">
         <div>
-          <h2>Contact</h2>
-          <p>For conversations about additive manufacturing, production systems, and technical implementation.</p>
+          <h2>What are you working on?</h2>
+          <p>If you’re working through a production bottleneck or trying to make a tool fit the way your floor actually works, I’d like to hear what you’ve tried.</p>
         </div>
         <div className="contact-links">
           <a href="mailto:alenpjose@gmail.com">alenpjose@gmail.com</a>

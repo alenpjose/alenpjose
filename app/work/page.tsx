@@ -17,14 +17,14 @@ export default function WorkPage() {
     <>
       <header className="index-hero work-hero page-section">
         <h1>Additive manufacturing operations</h1>
-        <p className="lede">{twinIdentity.homeIntro}</p>
+        <p className="lede">I’ve written up a few problems that were harder than they first looked. Pick a case to see what I tried and what changed on the floor.</p>
       </header>
 
       <section className="page-section work-cases" aria-labelledby="case-studies-heading">
         <h2 id="case-studies-heading">Selected work</h2>
-        <EntryCard href={`/work/${flagship.slug}`} eyebrow={flagship.status} title={flagship.title} summary={flagship.summary} topics={flagship.topics} heading="h3" />
+        <EntryCard href={`/work/${flagship.slug}`} eyebrow={flagship.status} title={flagship.title} summary={flagship.cardSummary ?? flagship.summary} topics={flagship.topics} heading="h3" />
         <div className="card-grid">
-          {otherCases.map((entry) => <EntryCard key={entry.slug} href={`/work/${entry.slug}`} eyebrow={entry.status} title={entry.title} summary={entry.summary} topics={entry.topics} heading="h3" />)}
+          {otherCases.map((entry) => <EntryCard key={entry.slug} href={`/work/${entry.slug}`} eyebrow={entry.status} title={entry.title} summary={entry.cardSummary ?? entry.summary} topics={entry.topics} heading="h3" />)}
         </div>
         <p className="disclosure">Professional examples are generalized to protect customer, employer, and operating information.</p>
       </section>
@@ -37,11 +37,6 @@ export default function WorkPage() {
               <div><span>{item.date}</span><h3>{item.title}</h3><p>{item.place}</p></div>
               <div>
                 {item.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-                {item.bullets && (
-                  <ul className="content-bullets">
-                    {item.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}
-                  </ul>
-                )}
               </div>
             </article>
           ))}

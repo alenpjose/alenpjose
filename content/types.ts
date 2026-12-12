@@ -24,6 +24,7 @@ export type WorkEntry = {
   slug: string;
   title: string;
   summary: string;
+  cardSummary?: string;
   status: string;
   role: string;
   featured: boolean;

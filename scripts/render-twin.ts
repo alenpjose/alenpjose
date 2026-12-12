@@ -43,8 +43,7 @@ export function renderTwin(date: string, heuristics = twinHeuristics): string {
     identity.rules.map((rule) => `- ${plain(rule)}`).join("\n"),
     "## Summary",
     identity.role,
-    plain(identity.homeIntro),
-    ...identity.homeProgression.map(plain),
+    plain(identity.profileSummary),
     "## Role progression",
     ...identity.progression.flatMap((role) => [
       `### ${plain(role.title)}`, `${plain(role.date)} · ${plain(role.place)}`, ...sections([role]),
@@ -66,9 +65,9 @@ export function renderTwin(date: string, heuristics = twinHeuristics): string {
 }
 
 export function renderLlms(): string {
-  const { name, homeIntro, contact } = twinIdentity;
+  const { name, profileSummary, contact } = twinIdentity;
   return [
-    `# ${name}`, homeIntro, "## Profile and portfolio",
+    `# ${name}`, profileSummary, "## Profile and portfolio",
     `- [Professional profile](${contact.site}/twin.md)`,
     `- [Work](${contact.site}/work)`,
     `- [Projects](${contact.site}/projects)`,

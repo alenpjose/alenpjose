@@ -22,23 +22,14 @@ export const twinIdentity = {
     title: "Software development skills in progress",
     body: "Coding skills are being developed through certificate courses, books, AI-assisted learning, and projects that apply those skills to practical problems.",
   },
-  homeIntro: "Accountable for production, quality, and delivery across multiple additive technologies, with responsibility for supplier schedule alignment and the systems used on the shop floor.",
-  homeProgression: [
-    "At Designfusion, responsibility expanded from customer applications, equipment troubleshooting, and field service to nesting and end-to-end production. The operating scope grew to include planning, staffing, quality, maintenance, materials, delivery recovery, and the systems that support those decisions.",
-    "Software, automation, and AI support defined operating needs. Production decisions stay with the team, with deterministic controls where reliability and accountability require them.",
-  ],
+  profileSummary: "Alen manages additive manufacturing production at Designfusion, with responsibility for production, quality, delivery, supplier schedule alignment, and the systems used on the floor. His background spans applications, nesting, field service, and end-to-end production.",
   progression: [
     {
       date: "July 2026 to present",
       title: "Production Manager",
       place: "Designfusion Inc.",
       paragraphs: [
-        "Responsible for production across multiple additive technologies. The role connects day-to-day priorities on the floor with supplier schedules, customer commitments, and decisions about where to allocate capacity when conditions change.",
-      ],
-      bullets: [
-        "Production scheduling, staffing, shift planning, and team training.",
-        "Quality acceptance, maintenance, materials, inventory, and delivery recovery.",
-        "Shop-floor systems ownership and equipment or software recommendations for senior management approval.",
+        "I plan production and staffing across several additive technologies and work with the team on shift coverage, training, and what to do when a job falls behind. I’m responsible for quality acceptance, maintenance, materials, and inventory as well as the systems we use to keep track of the work. When the floor needs new equipment or software, I make the recommendation for senior management to approve.",
       ],
     },
     {
@@ -46,11 +37,7 @@ export const twinIdentity = {
       title: "Applications Specialist",
       place: "Designfusion Inc.",
       paragraphs: [
-        "Work expanded from customer applications and equipment troubleshooting into nesting and end-to-end production. HP MJF field-service training added installations and on-site recovery to that remit, alongside customer training and application support.",
-      ],
-      bullets: [
-        "Markforged Metal X application evaluation, DFAM, slicing, printing, washing, sintering, troubleshooting, installation, and training.",
-        "Additional experience across HP MJF, Markforged CFR, Formlabs resin and SLS, and Bambu FDM.",
+        "I started in customer applications and equipment troubleshooting, then took on nesting and end-to-end production. With Markforged Metal X, that meant working from application evaluation, design for additive manufacturing, and slicing through printing, washing, and sintering, as well as helping customers with installation and training. I also worked with Markforged CFR, Formlabs resin and SLS, and Bambu FDM. My HP MJF field-service training gave me a chance to help with installations and on-site recovery.",
       ],
     },
     {
@@ -58,16 +45,14 @@ export const twinIdentity = {
       title: "Student Researcher",
       place: "ARIES Lab, Centennial College",
       paragraphs: [
-        "Supported aerospace-related DMLS research using Altair Inspire. The work connected topology optimization and FEA checks against hand calculations with technical documentation, physical validation planning, and fixture and jig support.",
+        "I supported aerospace-related DMLS research using Altair Inspire. I worked on topology optimization and checked FEA results against hand calculations, alongside technical documentation, planning for physical validation, and work on fixtures and jigs.",
       ],
     },
   ],
   about: [
-  "Unfamiliar work starts with identifying what is known, what remains uncertain, and what evidence would change the decision.",
-  "That means testing assumptions and understanding why a tool works, where it fails, and where its use is appropriate before making it part of an operating process.",
-  "Mechanical engineering provides a basis for translating technical requirements into decisions about design, materials, equipment, and post-processing. Those decisions shape the production plan and help explain to a customer what to expect from a process. They also give the team a way to evaluate whether software or AI would address a specific operating need.",
-  "When a documented process diverges from daily practice, observing the work can show which constraint the procedure missed. That evidence helps the team adjust the system to reflect the production workflow."
-],
+    "When I built Slip Maker, the question I kept coming back to was how the floor would catch an error before it reached production. Some French-language purchase orders made that concrete. The model could misread a quantity or put a detail in the wrong column, so I added a way for staff to correct the fields before generating the slip.",
+    "That’s where my mechanical engineering background shows up in the software I build. A sample part tells me something a drawing alone can’t, and a purchase order that breaks the extraction tells me something a clean demo won’t. I like finding those limits early, while there’s still room to change the process.",
+  ],
   credentials: [
   ["Bachelor of Engineering, Mechanical Engineering", "MG University · WES Canadian equivalency"],
   ["Mechanical Engineering Technology: Design", "Centennial College · High Honours"],
@@ -113,11 +98,4 @@ export const twinHeuristics: { title: string; body: string }[] = [
     title: "Finish the working behaviour before the polish",
     body: "Logic and artifact correctness come before UI polish. When the requested deliverable is a working system, a plan, mockup, or plausible demo is not completion. The intended workflow needs to run, pass its acceptance checks, and have the defects found during testing corrected. Those checks establish whether the work is ready to move on to presentation polish.",
   },
-];
-
-export const twinStarterQuestions = [
-  "What kinds of manufacturing problems has Alen worked on?",
-  "How does he approach improving a production process?",
-  "Where does AI fit into his manufacturing experience?",
-  "Why would his background be useful to a team like ours?",
 ];

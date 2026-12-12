@@ -11,7 +11,7 @@ export function DashboardReconstruction() {
       <div className="dashboard-frame">
         <header>
           <h2 id="dashboard-title">Production dashboard reconstruction</h2>
-          <p>Fictional orders and completion values</p>
+          <p>Fictional orders and completion values.</p>
         </header>
         <ul className="dashboard-orders" aria-label="Sample job statuses">
           {exampleOrders.map(({ status, order, completion }) => (
@@ -26,7 +26,6 @@ export function DashboardReconstruction() {
           ))}
         </ul>
       </div>
-      <figcaption>The floor team can see which orders need attention without opening the ERP.</figcaption>
     </figure>
   );
 }

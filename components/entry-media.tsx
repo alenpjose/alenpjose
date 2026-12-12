@@ -5,10 +5,10 @@ export function EntryMedia({ media }: { media: Media }) {
   if (media.kind === "video" && media.src) {
     return (
       <figure className="entry-media">
+        <figcaption>{media.caption}</figcaption>
         <video controls preload="metadata" playsInline poster={media.poster} aria-label={media.alt}>
           <source src={media.src} type="video/mp4" />
         </video>
-        <figcaption>{media.caption}</figcaption>
       </figure>
     );
   }

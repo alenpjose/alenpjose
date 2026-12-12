@@ -5,14 +5,14 @@ export const projectEntries: ProjectEntry[] = [
     slug: "utilityops-readiness",
     title: "UtilityOps Readiness",
     summary:
-      "A source-grounded learning build exploring deterministic readiness checks, retrieval, citations, and controlled language-model interpretation.",
+      "A work order looks ready until you find a missing document. I built a checker to see whether it could surface that blocker and show where it found it.",
     status: "Paused learning build",
     featured: true,
     hasDetailPage: true,
     topics: ["Retrieval", "Deterministic checks", "Citations", "Human review"],
     evidenceLevel: "Public repository using synthetic demonstration data",
     aiInvolvement:
-      "Role covered problem definition, data flow, examples, and test design. AI assistance contributed substantially to the architecture and code.",
+      "I defined the problem, data flow, examples, and tests. AI assistance contributed substantially to the architecture and code.",
     revisionDate: "2026-08-30",
     currentLimits:
       "This is not a deployed utility platform and does not demonstrate utility-industry operating experience.",
@@ -32,11 +32,8 @@ export const projectEntries: ProjectEntry[] = [
     sections: [
       {
         paragraphs: [
-          "UtilityOps was created to test an idea about what AI could contribute in an operational environment. It does not come from professional utility-industry experience and is not presented as a deployed utility platform.",
-          "The workflow uses deterministic checks where the requirements are explicit. When an answer depends on notes or other document context, the application retrieves relevant information for the language model to interpret. Synthetic work-order examples put both paths to the test, including cases where an important blocker was buried in the source material.",
-          "The demonstration used external model services because the data was synthetic and stronger indexing was needed than the local models available to me could provide. Testing included three distinct work-order cases, including one with a less obvious blocker embedded in the source documents that the system needed to identify.",
-          "Development covered retrieval, embeddings, structured answers, citations, deterministic validation, context limits, and hallucination risk. Prompt changes, repeated extraction tests, deterministic loops where possible, and removal of unnecessary context were used to improve output behaviour.",
-          "UtilityOps is available in a public GitHub repository with instructions for running it. It is currently paused. A meaningful next step would be a more deliberate evaluation set that measures whether blockers, supporting sources, and readiness decisions are identified consistently.",
+          "I used fixed checks where the rules were explicit. When a blocker depended on a note or another document, the tool retrieved the relevant passages for the model to interpret and cite. I tested both paths on three synthetic work-order examples, including one where a less obvious blocker was buried in the source material. The examples were synthetic, so I used external model services for indexing that the local models available to me couldn’t handle as well.",
+          "I changed the prompts, reran extraction tests, and cut context the model didn’t need. Where a fixed rule could answer the question, I kept it in code. The project is paused, and the repository includes instructions for running it. The next test would be a broader set of work orders to see whether the tool consistently flags the right blocker, cites the right source, and reaches the right readiness decision.",
         ],
       },
     ],
@@ -45,7 +42,7 @@ export const projectEntries: ProjectEntry[] = [
     slug: "rolodex",
     title: "Rolodex",
     summary:
-      "A working invite-only MVP for recording, connecting, searching, and sharing ideas and reference material.",
+      "I wanted a place to keep the link, the note I made about it, and the idea it gave me, then be able to find the connection later.",
     status: "Working invite-only MVP",
     featured: false,
     hasDetailPage: true,
@@ -66,10 +63,8 @@ export const projectEntries: ProjectEntry[] = [
     sections: [
       {
         paragraphs: [
-          "Rolodex addresses a recurring problem in digital media: ideas and interesting material accumulate without an effective way to connect or develop them. The project is intended for people who want a central repository for ideas, resources, and the relationships between them.",
-          "The current MVP can record text, links, PDFs, documents, and images. Users can search, share, attach items, cross-connect records, and fork instances. It is live on Vercel and has been shared with a small number of invited test users.",
-          "Project responsibility covered the functions, pages, and interactions, including how users move from collecting material to cross-referencing it. AI coding assistance produced much of the implementation. Search, summaries, and connections currently run without an AI feature.",
-          "The data structure has been prepared with future AI-supported capabilities in mind, but AI integration will follow only after the codebase has stronger safety and robustness. Version one currently provides the intended core workflow.",
+          "I designed the pages and interactions around the step from saving something to using it again. In the current version, people can record text, links, PDFs, documents, and images, then search, share, attach items, cross-connect records, or fork an instance. A small group of invited users has tried the working version on Vercel.",
+          "AI coding assistance helped with much of the implementation. The current workflow relies on people making their own connections. I set up the data with possible AI-assisted connections in mind, and I want to improve the reliability and safety of the code before testing that idea.",
         ],
       },
     ],
@@ -78,7 +73,7 @@ export const projectEntries: ProjectEntry[] = [
     slug: "shop-floor-readiness-signals",
     title: "Shop-floor readiness signals",
     summary:
-      "An active hardware experiment exploring how local signals could make completed machine cycles visible where personnel are present.",
+      "If someone is finishing parts away from a machine, what signal would let them know a cycle has ended?",
     status: "Active hardware experiment",
     featured: false,
     hasDetailPage: false,

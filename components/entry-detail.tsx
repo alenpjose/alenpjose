@@ -2,7 +2,7 @@ import { EntryMedia } from "./entry-media";
 import type { ReactNode } from "react";
 import type { ProjectEntry, WorkEntry } from "@/content/types";
 
-export function EntryDetail({ entry, leadArtifact }: { entry: WorkEntry | ProjectEntry; leadArtifact?: ReactNode }) {
+export function EntryDetail({ entry, closingArtifact }: { entry: WorkEntry | ProjectEntry; closingArtifact?: ReactNode }) {
   const confidentialityNote =
     "confidentialityNote" in entry ? entry.confidentialityNote : undefined;
   const facts = (
@@ -30,10 +30,10 @@ export function EntryDetail({ entry, leadArtifact }: { entry: WorkEntry | Projec
         <p className="eyebrow">{entry.status}</p>
         <h1>{entry.title}</h1>
         <p className="lede">{entry.summary}</p>
-        {!leadArtifact && facts}
+        {!closingArtifact && facts}
       </header>
 
-      {leadArtifact ? <>{leadArtifact}{facts}</> : entry.media && <EntryMedia media={entry.media} />}
+      {!closingArtifact && entry.media && <EntryMedia media={entry.media} />}
 
       <div className="detail-body">
         {entry.sections.map((section, index) => (
@@ -47,9 +47,16 @@ export function EntryDetail({ entry, leadArtifact }: { entry: WorkEntry | Projec
             )}
           </section>
         ))}
+        {closingArtifact}
       </div>
 
-      {leadArtifact && entry.media && <EntryMedia media={entry.media} />}
+      {closingArtifact && entry.media && <EntryMedia media={entry.media} />}
+      {closingArtifact && (
+        <details className="case-evidence">
+          <summary>Role, evidence, and AI involvement</summary>
+          {facts}
+        </details>
+      )}
 
       {(confidentialityNote || entry.currentLimits || entry.nextTest) && (
         <aside className="limits-panel">

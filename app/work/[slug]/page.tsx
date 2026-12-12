@@ -15,7 +15,7 @@ export default async function WorkDetailPage({ params }: { params: Promise<{ slu
   return (
     <article className={`detail-page page-section${isErpCase ? " erp-case" : ""}`}>
       <Link className="back-link" href="/work">← All work</Link>
-      <EntryDetail entry={entry} leadArtifact={isErpCase ? <DashboardReconstruction /> : undefined} />
+      <EntryDetail entry={entry} closingArtifact={isErpCase ? <DashboardReconstruction /> : undefined} />
     </article>
   );
 }

@@ -55,16 +55,16 @@ test("static Next.js portfolio routes", { timeout: 90_000 }, async () => {
     await waitForServer(server, () => output);
 
     const routes = new Map([
-      ["/", "Additive manufacturing operations leadership"],
+      ["/", "Keeping additive production moving"],
       ["/work", "Additive manufacturing operations"],
       ["/work/additive-application-judgment", "The printer alone does not determine"],
       ["/work/production-workflow-control", "Leading a manufacturing ERP rollout"],
-      ["/work/maintenance-error-traceability", "QR-linked entry"],
+      ["/work/maintenance-error-traceability", "scan a QR code"],
       ["/work/slip-maker", "Llama 3.2"],
-      ["/projects", "Projects used to test ideas"],
+      ["/projects", "Ideas I’m testing"],
       ["/projects/utilityops-readiness", "synthetic work-order examples"],
       ["/projects/rolodex", "record text, links, PDFs"],
-      ["/about", "Engineering and operating approach"],
+      ["/about", "What a clean demo misses"],
       ["/twin.md", "This is an AI representation"],
       ["/llms.txt", "Professional profile"],
       ["/robots.txt", "OAI-SearchBot"],
@@ -104,7 +104,13 @@ test("static Next.js portfolio routes", { timeout: 90_000 }, async () => {
     assert.ok(home.indexOf("Leading a manufacturing ERP rollout") < home.indexOf("UtilityOps Readiness"));
 
     const erp = await (await fetch(`${baseUrl}/work/production-workflow-control`)).text();
-    assert.match(erp, /<ul class="content-bullets"><li>Centralized order communication and recorded shift handovers/);
+    const dashboard = erp.indexOf('<figure class="dashboard-reconstruction"');
+    const walkthroughCaption = erp.indexOf("<figcaption>Earlier workflow prototype.");
+    const walkthrough = erp.indexOf("<video");
+    const disclosures = erp.indexOf('<details class="case-evidence"');
+    assert.match(erp, /At shift change, the next person needed to know/);
+    assert.ok(dashboard > erp.indexOf("I built a dashboard that pulls live job data"));
+    assert.ok(dashboard < walkthroughCaption && walkthroughCaption < walkthrough && disclosures > walkthrough);
 
     const sitemap = await (await fetch(`${baseUrl}/sitemap.xml`)).text();
     assert.equal(sitemap.includes("https://alenpjose.ca/writing</loc>"), publishedArticles.length > 0);
