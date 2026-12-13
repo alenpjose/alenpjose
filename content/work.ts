@@ -33,13 +33,15 @@ export const workEntries: WorkEntry[] = [
         heading: "Choosing an ERP for additive manufacturing",
         paragraphs: [
           "One build can contain parts from several orders. If a part fails, it needs a place in a future build while the rest of the order moves ahead. That made it important to evaluate how each platform handled individual parts, deadlines and reprints.",
-          "Using the pilot as a reference, I compared platforms and selected Phasio, an ERP designed for additive manufacturing.",
+          "The pilot also raised a longer-term question. Who would maintain the software, test changes and manage releases? Keeping that work in-house would have made software delivery a continuing responsibility for the production team. The cost and time involved made a dedicated software team the better choice.",
+          "I evaluated commercial platforms, including Materialise CO-AM, against the requirements we had tested on the floor. I selected Phasio for additive manufacturing and kept responsibility for how our team used it.",
         ],
       },
       {
         heading: "Moving the team onto Phasio",
         paragraphs: [
-          "The rollout brought together workflow configuration, data migration and staff training. I configured the production steps, moved order records into Phasio and worked with the floor team to document and teach the new process.",
+          "Regular discussions with the people doing the work helped identify which steps were useful and which added clutter. Once we agreed on the simplest reliable way to handle an order, I configured Phasio to make that path the default.",
+          "Training followed the same steps people would use on shift. I migrated the production records, trained the team and made the documented workflow available for everyone to reference.",
           "Each shift could now pick up a recorded handover, review the order conversation, group parts for nesting by deadline and return scrapped parts to the print queue. After launch, I remained responsible for adapting the workflow as priorities changed.",
         ],
       },
@@ -47,6 +49,42 @@ export const workEntries: WorkEntry[] = [
         heading: "Extending the ERP with a live dashboard",
         paragraphs: [
           "I built a dashboard that pulls live job data from Phasio through its API. The floor team can use it to prioritize jobs and decide where to put people without opening the ERP. The team still makes the schedule.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "production-leadership",
+    title: "Balancing urgent orders across production",
+    summary: "Several customers can need parts urgently on the same day. The scheduling decision starts with what each customer needs to keep their line running and when those parts have to arrive.",
+    cardSummary: "Mixed builds let several customers’ priority parts move through production together. When existing capacity falls short, I assess equipment and expansion options for senior management.",
+    status: "Production leadership",
+    role: "Master scheduling, staffing, supplier coordination, quality acceptance and delivery recovery",
+    featured: false,
+    topics: ["Capacity planning", "Customer commitments", "Mixed builds", "Capital planning"],
+    evidenceLevel: "Recurring scheduling decisions in an operation producing approximately 70,000 parts annually",
+    aiInvolvement: "The production team makes scheduling decisions using current job and resource information.",
+    revisionDate: "2026-12-13",
+    sections: [
+      {
+        heading: "Agreeing on the critical delivery",
+        paragraphs: [
+          "At Designfusion, I manage production across several additive technologies. When requests to expedite orders conflict, the first conversation is about what each customer needs most urgently and what we can realistically commit to.",
+          "A customer may need only a few parts to keep an assembly line moving. Knowing which parts matter changes the question from which order goes first to which parts need to ship first.",
+        ],
+      },
+      {
+        heading: "Planning a mixed build",
+        paragraphs: [
+          "When process and material requirements are compatible, I can combine priority parts from several orders in one build. The plan also has to fit machine availability, material deliveries, maintenance windows and staffing across shifts.",
+          "A printer finishing on time still leaves work before shipment. I check that the team can finish and inspect the parts in time, then adjust the build plan or revisit the delivery commitment if a constraint changes.",
+        ],
+      },
+      {
+        heading: "When rescheduling reaches its limits",
+        paragraphs: [
+          "When we need more resources, I estimate the output we could expect from additional equipment or a factory expansion. That means checking whether the rest of the operation can handle the added work. A faster printer contributes little if finishing is already at capacity.",
+          "My responsibility is to validate the estimates and recommend where an investment would improve throughput. Senior management decides whether to proceed.",
         ],
       },
     ],
@@ -81,6 +119,13 @@ export const workEntries: WorkEntry[] = [
         ],
       },
       {
+        heading: "When tooling works better in sections",
+        paragraphs: [
+          "A factory tool may need to resist impact in one area, stay rigid in another and protect sensitive components from electrostatic discharge (ESD). Breaking the tool down by function lets us choose materials and printing technologies for each section.",
+          "Build orientation matters when loads act along several axes. Splitting the design lets each section print in an orientation suited to the loads it carries. The trade-off is an extra assembly step, so the decision depends on whether the performance benefit justifies that work.",
+        ],
+      },
+      {
         heading: "From sample builds to repeatable production",
         paragraphs: [
           "The printer alone does not determine the outcome. A sample lets the customer check fit and function while the production team evaluates the work involved in building, finishing and inspecting the required quantity.",
@@ -110,14 +155,14 @@ export const workEntries: WorkEntry[] = [
     title: "Maintenance and error traceability",
     summary:
       "When a defect turns up, can the next technician trace it back to the build and see what had been happening on that machine?",
-    cardSummary: "Technicians can scan a QR code at the machine to log an issue. The SharePoint system I built connects that record to the print history and recent maintenance.",
+    cardSummary: "A single equipment fault can affect parts from several orders. Linked build and service records help technicians narrow the investigation to a printer, build unit or component before the next run.",
     status: "Operational framework",
     role: "System design, SharePoint implementation, rollout, and production ownership",
     featured: false,
     topics: ["Traceability", "Maintenance", "Root-cause investigation", "SharePoint"],
     evidenceLevel: "Working professional framework",
     aiInvolvement: "None. Entry, filtering, and investigation are manual and human-led.",
-    revisionDate: "2026-08-30",
+    revisionDate: "2026-12-13",
     currentLimits: "The framework depends on structured manual entry and monitoring.",
     nextTest:
       "Connect to the order-tracking system through available APIs so relevant action points can be created automatically.",
@@ -132,7 +177,14 @@ export const workEntries: WorkEntry[] = [
         paragraphs: [
           "When a print defect or machine error occurred, technicians could not always determine which machine or build had produced the part, who had started it, or what recent errors and maintenance activity were associated with the equipment. The goal was to preserve enough history to investigate a problem before it created further loss.",
           "I built a SharePoint framework that links print history and machine use with errors, maintenance, and technician actions. Staff can scan a QR code at the equipment to record an event where it happens. Later, a technician investigating a defect can follow that history back to the build and check the machine before making more parts.",
-          "The framework relies on structured manual entry, filtering, and human investigation. It does not use AI or claim predictive maintenance.",
+        ],
+      },
+      {
+        heading: "Tracking a fault across HP Multi Jet Fusion builds",
+        paragraphs: [
+          "A printer or build unit can develop a fault without an obvious warning. In a mixed build, the same problem can affect several customers before anyone spots it at inspection.",
+          "The investigation starts with the affected parts. Which builds did they come from? Did those builds share a printer or a particular build unit? Comparing that history with errors, service records and technician observations helps narrow the search to specific components.",
+          "A shared machine is a lead, not proof of the cause. Technicians still need to check the equipment and confirm the fault. Catching it before another run helps limit scrap, reprints and delivery delays.",
         ],
       },
     ],
@@ -150,7 +202,7 @@ export const workEntries: WorkEntry[] = [
     evidenceLevel: "Deployed internal tool",
     aiInvolvement:
       "Llama 3.2 performs bounded local extraction. AI assistance also contributed to coding and packaging the application.",
-    revisionDate: "2026-08-30",
+    revisionDate: "2026-12-13",
     currentLimits:
       "Extraction still requires human confirmation, particularly when document structure or language varies.",
     sections: [
@@ -158,6 +210,12 @@ export const workEntries: WorkEntry[] = [
         paragraphs: [
           "I built Slip Maker to cut the time it took to turn a purchase order and part files into a production document. The floor still needed a chance to catch errors before anyone used the slip to make parts.",
           "The tool accepts purchase-order sheets and STL files. Because purchase-order formats vary, I use a locally hosted Llama 3.2 model running through Ollama to extract the order details. Deterministic code generates part thumbnails and structures the information. Staff review the extracted fields and can correct them manually before the tool generates a printable Excel document. AI coding assistance supported implementation and Windows packaging.",
+        ],
+      },
+      {
+        heading: "When to switch to manual entry",
+        paragraphs: [
+          "A missing finishing instruction or an incorrect quantity can be corrected during review. When an order arrives as an unstructured block of text, staff can skip extraction and enter the details manually.",
           "The review mattered on French purchase orders, where the model occasionally put part-level details in the wrong column or misread quantities. In normal use, preparation went from roughly 20 minutes to 2 minutes per document, including review.",
           "Slip Maker was used by production-floor staff and temporarily supported the digital shop-traveller workflow before the broader production platform replaced that function. It remains available when the document-generation need occurs.",
         ],

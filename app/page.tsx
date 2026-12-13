@@ -20,7 +20,7 @@ export default function Home() {
         <div>
           <p className="eyebrow">Production Manager · Toronto, Canada</p>
           <h1>I lead manufacturing operations and build the systems behind them.</h1>
-          <p className="lede">At Designfusion, I manage additive manufacturing across several printing technologies. My responsibilities span staffing, supplier coordination, production planning and quality.</p>
+          <p className="lede">At Designfusion, my team produces approximately 70,000 parts a year across several additive manufacturing technologies. I manage scheduling, staffing, supplier coordination and quality.</p>
           <div className="button-row">
             <Link className="button button-primary" href={flagshipHref}>See the ERP rollout</Link>
             <ResumeLink className="button button-secondary">Download résumé</ResumeLink>

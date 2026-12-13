@@ -22,7 +22,7 @@ export const twinIdentity = {
     title: "Software development skills in progress",
     body: "Coding skills are being developed through certificate courses, books, AI-assisted learning, and projects that apply those skills to practical problems.",
   },
-  profileSummary: "Alen manages additive manufacturing production at Designfusion, with responsibility for production, quality, delivery, supplier schedule alignment, and the systems used on the floor. His background spans applications, nesting, field service, and end-to-end production.",
+  profileSummary: "Alen manages additive manufacturing at Designfusion, where the operation produces approximately 70,000 parts annually. His responsibilities include production planning, quality, delivery, supplier coordination and evaluating equipment and expansion proposals for senior management. His background spans applications, nesting, field service, and end-to-end production.",
   progression: [
     {
       date: "July 2026 to present",

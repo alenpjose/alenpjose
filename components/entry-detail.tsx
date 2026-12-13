@@ -32,7 +32,7 @@ export function EntryDetail({ entry, closingArtifact }: { entry: WorkEntry | Pro
         <p className="lede">{entry.summary}</p>
         {"role" in entry && (
           <aside className="case-result">
-            <strong>What changed</strong>
+            <strong>{entry.slug === "production-leadership" ? "Scheduling approach" : "What changed"}</strong>
             <p>{entry.cardSummary}</p>
           </aside>
         )}
