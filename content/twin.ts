@@ -50,10 +50,10 @@ export const twinIdentity = {
     },
   ],
   about: [
-    "Questions have driven humanity toward progress, and they have had the same effect on me as an individual. Learning, whether it is needed to adapt, improve, correct, or absorb something unfamiliar, remains a basic driver of progress.",
-    "When I encounter something I do not understand, I begin by identifying the gaps. This often means taking apart assumptions, understanding what is missing, and rebuilding the pieces into a clearer view of the whole. Making a tool run is useful, but understanding why it works, where it fails, and when it should not be used matters more.",
-    "My mechanical-engineering background shaped how I approach physical systems and technical requirements. Additive manufacturing connected that foundation with design, materials, equipment, post-processing, production planning, customer education, and operating judgment. Software and AI are becoming additional ways to work on those systems, not replacements for understanding them.",
-    "It is easy for a documented process to drift away from the way work is actually performed. I try to identify those points through observation and introspection, then improve the system recursively until it reflects the real flow. That approach applies to machines, workflows, people, and organizations.",
+    "I studied mechanical engineering and started working with customers on additive manufacturing applications. Choosing a process meant understanding what a part had to do, how it could fail and whether we could produce it consistently.",
+    "At Designfusion, my responsibilities grew from applications and equipment troubleshooting to coordinating suppliers, planning production and leading people. In July 2026 I became Production Manager.",
+    "One question keeps drawing me into software. What does the next person on shift need to know? Following an order across shifts led me to pilot a workflow, select a manufacturing ERP and build a dashboard the team uses to set priorities.",
+    "I’m still learning where AI can help. For a task like drafting a production slip, I want to know what the tool might miss and how the person using it can check the result.",
   ],
   credentials: [
   ["Bachelor of Engineering, Mechanical Engineering", "MG University · WES Canadian equivalency"],

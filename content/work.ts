@@ -6,7 +6,7 @@ export const workEntries: WorkEntry[] = [
     title: "Leading a manufacturing ERP rollout",
     summary:
       "At shift change, the next person needed to know which jobs had moved, what was due first, and which parts had to be printed again. The answers could be in an email, a spreadsheet, a paper note, or a phone call. I wanted the next shift to be able to pick up an order without having to piece its history together.",
-    cardSummary: "What needs to follow an order from one shift to the next? That question shaped the move to Phasio.",
+    cardSummary: "I led the move to Phasio, trained the floor team and built a live job dashboard. Each shift can now see order history, prioritize jobs and plan reprints.",
     status: "Deployed production system",
     role: "ERP selection, rollout, and ongoing production workflow ownership",
     featured: true,
@@ -43,6 +43,7 @@ export const workEntries: WorkEntry[] = [
     title: "Additive application judgment",
     summary:
       "Warping in an assembly-line part called for changes to the print setup and a closer look at whether HP MJF could do the job.",
+    cardSummary: "I helped stabilize a warped assembly-line part and evaluated HP Multi Jet Fusion with the customer. Sample builds gave production a revised plan.",
     status: "Professional practice",
     role: "Application discovery, technical direction, DFAM, validation, and production planning",
     featured: false,
@@ -86,6 +87,7 @@ export const workEntries: WorkEntry[] = [
     title: "Maintenance and error traceability",
     summary:
       "When a defect turns up, can the next technician trace it back to the build and see what had been happening on that machine?",
+    cardSummary: "I linked machine history, print records and maintenance in SharePoint. Technicians can scan a QR code to log issues and trace defects back to a build.",
     status: "Operational framework",
     role: "System design, SharePoint implementation, rollout, and production ownership",
     featured: false,
@@ -117,6 +119,7 @@ export const workEntries: WorkEntry[] = [
     title: "Slip Maker",
     summary:
       "Turning purchase orders into production slips took time. I wanted a faster first draft that staff could check before using it on the floor.",
+    cardSummary: "I built a tool that turns purchase orders into draft production slips. Staff reviewed each slip before using it on the floor.",
     status: "Working internal tool",
     role: "Workflow design, implementation, testing, packaging, and rollout",
     featured: false,

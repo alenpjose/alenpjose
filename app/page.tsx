@@ -1,3 +1,6 @@
+import Image from "next/image";
+import { BuildFigure } from "@/components/build-figure";
+import { twinIdentity } from "@/content/twin";
 import Link from "next/link";
 import { EntryCard } from "@/components/entry-card";
 import { ProfessionalTwin } from "@/components/professional-twin";
@@ -13,33 +16,83 @@ export default function Home() {
   return (
     <>
       <section className="home-hero page-section">
-        <h1>Keeping additive production moving</h1>
-        <p className="lede">I run additive manufacturing production at Designfusion. Keeping a delivery on track often means lining up what we can build with what a supplier can deliver. Problems like that got me building tools for the shop floor.</p>
-        <div className="button-row">
-          <Link className="button button-primary" href={flagshipHref}>See the ERP rollout</Link>
-          <ResumeLink className="button button-secondary">Download résumé</ResumeLink>
+        <div>
+          <p className="eyebrow">Production Manager · Toronto, Canada</p>
+          <h1>I lead manufacturing operations and build the systems behind them.</h1>
+          <p className="lede">I manage additive manufacturing at Designfusion. I plan production, coordinate people and suppliers, and build tools that help each shift decide what to run next.</p>
+          <div className="button-row">
+            <Link className="button button-primary" href={flagshipHref}>See the ERP rollout</Link>
+            <ResumeLink className="button button-secondary">Download résumé</ResumeLink>
+            <a className="text-link" href="https://www.linkedin.com/in/alenpjose">LinkedIn <span className="outbound" aria-hidden="true">→</span></a>
+          </div>
         </div>
+        <BuildFigure />
       </section>
 
       <section className="page-section selected-work" aria-labelledby="selected-work-heading">
-        <h2 id="selected-work-heading">Selected work</h2>
-        <div className="card-grid">
-          <EntryCard href={flagshipHref} eyebrow={featuredWork.status} title={featuredWork.title} summary="Before I chose an ERP, I put a smaller system to work on the floor to see what held up across shifts." topics={featuredWork.topics} heading="h3" />
-          <EntryCard href={`/projects/${featuredProject.slug}`} eyebrow={featuredProject.status} title={featuredProject.title} summary={featuredProject.summary} topics={featuredProject.topics} heading="h3" />
+        <h2 id="selected-work-heading">Selected case studies</h2>
+        <article className="spotlight">
+          <div>
+            <p className="eyebrow">{featuredWork.status}</p>
+            <h3>{featuredWork.title}</h3>
+            <p>{featuredWork.cardSummary}</p>
+            <Link className="text-link" href={flagshipHref}>Explore the Phasio rollout →</Link>
+          </div>
+          {featuredWork.media?.kind === "video" && (
+            <figure>
+              <video controls playsInline preload="none" poster={featuredWork.media.poster}
+                src={featuredWork.media.src} aria-label={featuredWork.media.alt} />
+              <figcaption>{featuredWork.media.caption}</figcaption>
+            </figure>
+          )}
+        </article>
+        <div className="case-list">
+          {workEntries.filter(entry => !entry.featured).map(entry => (
+            <Link key={entry.slug} href={`/work/${entry.slug}`}>
+              <h3>{entry.title}</h3>
+              <p>{entry.cardSummary}</p>
+              <span aria-hidden="true">→</span>
+            </Link>
+          ))}
         </div>
+      </section>
+
+      <section className="page-section career">
+        <h2>Career progression</h2>
+        <div>
+          {twinIdentity.progression.map(item => (
+            <article key={item.title}>
+              <p className="eyebrow">{item.date}</p>
+              <h3>{item.title}</h3>
+              <p>{item.place}</p>
+            </article>
+          ))}
+        </div>
+        <Link className="text-link" href="/work#career">See responsibilities by role →</Link>
+      </section>
+
+      <section className="page-section experiments">
+        <h2>Independent projects</h2>
+        <div>
+          <EntryCard href={`/projects/${featuredProject.slug}`} eyebrow={featuredProject.status} title={featuredProject.title} summary={featuredProject.summary} topics={featuredProject.topics} heading="h3" />
+          {featuredProject.media?.sources?.[0] && (
+            <Image src={featuredProject.media.sources[0]} width={1536} height={752} alt={featuredProject.media.alt} />
+          )}
+        </div>
+        <Link className="text-link" href="/projects">All independent projects →</Link>
       </section>
 
       <ProfessionalTwin />
 
       <section className="contact-band page-section" id="contact">
         <div>
-          <h2>What are you working on?</h2>
-          <p>If you’re working through a production bottleneck or trying to make a tool fit the way your floor actually works, I’d like to hear what you’ve tried.</p>
+          <h2>Let’s talk manufacturing and technology.</h2>
+          <p>I’d like to hear from teams looking for experience in production leadership, manufacturing systems or shop-floor automation.</p>
         </div>
         <div className="contact-links">
           <a href="mailto:alenpjose@gmail.com">alenpjose@gmail.com</a>
-          <a href="https://www.linkedin.com/in/alenpjose" target="_blank" rel="noreferrer">LinkedIn ↗</a>
-          <a href="https://github.com/alenpjose" target="_blank" rel="noreferrer">GitHub ↗</a>
+          <a href="https://www.linkedin.com/in/alenpjose" target="_blank" rel="noreferrer">LinkedIn <span className="outbound" aria-hidden="true">→</span></a>
+          <a href="https://github.com/alenpjose" target="_blank" rel="noreferrer">GitHub <span className="outbound" aria-hidden="true">→</span></a>
           <ResumeLink>Résumé ↓</ResumeLink>
         </div>
       </section>

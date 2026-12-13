@@ -6,7 +6,7 @@ import { useState } from "react";
 
 const links = [
   { href: "/", label: "Home" },
-  { href: "/work", label: "Work" },
+  { href: "/work", label: "Case studies" },
   { href: "/projects", label: "Projects" },
   { href: "/about", label: "About" },
 ];
@@ -51,6 +51,7 @@ export function SiteHeader({ showWriting }: { showWriting: boolean }) {
               {link.label}
             </Link>
           ))}
+          <Link href="/#contact" onClick={() => setOpen(false)}>Contact</Link>
           <a href="/resume.pdf" download="Alen-P-Jose-Resume.pdf">
             Résumé
           </a>

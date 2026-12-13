@@ -55,7 +55,7 @@ test("static Next.js portfolio routes", { timeout: 90_000 }, async () => {
     await waitForServer(server, () => output);
 
     const routes = new Map([
-      ["/", "Keeping additive production moving"],
+      ["/", "I lead manufacturing operations"],
       ["/work", "Additive manufacturing operations"],
       ["/work/additive-application-judgment", "The printer alone does not determine"],
       ["/work/production-workflow-control", "Leading a manufacturing ERP rollout"],
@@ -64,7 +64,7 @@ test("static Next.js portfolio routes", { timeout: 90_000 }, async () => {
       ["/projects", "Ideas I’m testing"],
       ["/projects/utilityops-readiness", "synthetic work-order examples"],
       ["/projects/rolodex", "record text, links, PDFs"],
-      ["/about", "For the love of learning"],
+      ["/about", "From engineering to production leadership"],
       ["/twin.md", "This is an AI representation"],
       ["/llms.txt", "Professional profile"],
       ["/robots.txt", "OAI-SearchBot"],
@@ -101,7 +101,15 @@ test("static Next.js portfolio routes", { timeout: 90_000 }, async () => {
     const home = await (await fetch(baseUrl)).text();
     assert.match(home, /href="\/work\/production-workflow-control">See the ERP rollout<\/a>/);
     assert.match(home, /href="\/resume.pdf" download="Alen-P-Jose-Resume.pdf">Download résumé<\/a>/);
-    assert.ok(home.indexOf("Leading a manufacturing ERP rollout") < home.indexOf("UtilityOps Readiness"));
+    assert.match(home, /Production Manager · Toronto, Canada/);
+    assert.match(home, /href="\/#contact"/);
+    const journey = ["Leading a manufacturing ERP rollout", "Maintenance and error traceability", "Career progression", "UtilityOps Readiness", "Professional profile · Beta"];
+    let previous = -1;
+    for (const label of journey) {
+      const position = home.indexOf(label);
+      assert.ok(position > previous, label);
+      previous = position;
+    }
 
     const erp = await (await fetch(`${baseUrl}/work/production-workflow-control`)).text();
     const dashboard = erp.indexOf('<figure class="dashboard-reconstruction"');
