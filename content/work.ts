@@ -5,7 +5,7 @@ export const workEntries: WorkEntry[] = [
     slug: "production-workflow-control",
     title: "Leading a manufacturing ERP rollout",
     summary:
-      "At shift change, the next person needed to know which jobs had moved, what was due first, and which parts had to be printed again. The answers could be in an email, a spreadsheet, a paper note, or a phone call. I wanted the next shift to be able to pick up an order without having to piece its history together.",
+      "How do you choose an ERP that a production team will use every day? I led the process from testing an in-house tool on the shop floor to selecting Phasio, moving production records into it and training the team.",
     cardSummary: "A shop-floor trial of my own workflow tool helped define what we needed from an ERP. I selected Phasio, a platform built for additive manufacturing, and led data migration, workflow configuration and staff training.",
     status: "Deployed production system",
     role: "In-house prototyping, ERP evaluation, implementation, staff training and ongoing workflow ownership",
@@ -13,7 +13,7 @@ export const workEntries: WorkEntry[] = [
     topics: ["Manufacturing ERP", "Phasio", "Shop-floor visibility", "Workflow adoption"],
     evidenceLevel: "ERP workflow and job dashboard used in production",
     aiInvolvement: "I used AI-assisted coding on an earlier workflow prototype.",
-    revisionDate: "2026-12-11",
+    revisionDate: "2026-12-13",
     media: {
       kind: "video",
       src: "/assets/control-system-walkthrough.mp4",
@@ -23,16 +23,29 @@ export const workEntries: WorkEntry[] = [
     },
     sections: [
       {
-        heading: "What I tried before choosing Phasio",
+        heading: "Testing requirements on the shop floor",
         paragraphs: [
-          "Mapping the path of an order revealed what each shift needed from the last. A SharePoint pilot put those requirements to the test on the floor. Could the team link records, keep job status current and leave enough detail for the next shift? Those tests shaped how I compared platforms and why I chose Phasio.",
-          "For the rollout, I configured the workflow, migrated production records and led documentation and training with the floor team. After launch, I remained responsible for adapting the workflow as deadlines and priorities changed.",
+          "At shift change, the next person needed to know which jobs had moved, what was due first and which parts needed a reprint. Finding those answers could mean piecing together emails, spreadsheets, paper notes and phone calls.",
+          "To see where information went missing, I mapped the path of an order and built a SharePoint tool for the team to try in daily production. The trial showed which records needed to stay together and what each shift needed to pass on.",
         ],
       },
       {
-        heading: "What changed on the floor",
+        heading: "Choosing an ERP for additive manufacturing",
         paragraphs: [
-          "The incoming shift could pick up from a recorded handover with order conversations in one place. The team could group parts for nesting by deadline and send scrapped parts back into the print queue so reprints could be planned alongside the rest of the work.",
+          "One build can contain parts from several orders. If a part fails, it needs a place in a future build while the rest of the order moves ahead. That made it important to evaluate how each platform handled individual parts, deadlines and reprints.",
+          "Using the pilot as a reference, I compared platforms and selected Phasio, an ERP designed for additive manufacturing.",
+        ],
+      },
+      {
+        heading: "Moving the team onto Phasio",
+        paragraphs: [
+          "The rollout brought together workflow configuration, data migration and staff training. I configured the production steps, moved order records into Phasio and worked with the floor team to document and teach the new process.",
+          "Each shift could now pick up a recorded handover, review the order conversation, group parts for nesting by deadline and return scrapped parts to the print queue. After launch, I remained responsible for adapting the workflow as priorities changed.",
+        ],
+      },
+      {
+        heading: "Extending the ERP with a live dashboard",
+        paragraphs: [
           "I built a dashboard that pulls live job data from Phasio through its API. The floor team can use it to prioritize jobs and decide where to put people without opening the ERP. The team still makes the schedule.",
         ],
       },
@@ -40,10 +53,10 @@ export const workEntries: WorkEntry[] = [
   },
   {
     slug: "additive-application-judgment",
-    title: "Additive application judgment",
+    title: "Choosing the right additive manufacturing process",
     summary:
-      "Assembly-line parts warped or fell outside dimensional requirements. I needed to determine which issues came from the design or print setup and which reflected the limits of FDM.",
-    cardSummary: "HP Multi Jet Fusion sample builds helped the customer assess whether a different process could meet the part’s dimensional requirements. Together, we used the results to revise the production plan.",
+      "A part can meet its dimensions on a sample build and still be difficult to produce in volume. Choosing the right technology means weighing how the part will perform, what the design demands and what the team can reliably deliver.",
+    cardSummary: "The part’s intended use guides the choice of material and printing technology. Sample builds help confirm that the design meets engineering requirements and that production can repeat the result.",
     status: "Professional practice",
     role: "Application discovery, technical direction, DFAM, validation, and production planning",
     featured: false,
@@ -52,14 +65,25 @@ export const workEntries: WorkEntry[] = [
     confidentialityNote:
       "This is a generalized account of work performed across multiple customer applications. Proprietary application details are excluded.",
     aiInvolvement: "None. The work is based on engineering and production judgment.",
-    revisionDate: "2026-08-30",
+    revisionDate: "2026-12-13",
     sections: [
       {
+        heading: "Defining the engineering requirements",
         paragraphs: [
-          "Additive application decisions start with the operating requirements. Process and material selection, design direction, and a repeatable production plan follow from those requirements.",
-          "I start by asking where the part will be used, how it will be handled, and what the customer can spend. SPIN Selling training helps me ask better questions, and the engineering work helps test the answers. Once we know how the part needs to perform, we can decide what to check on a sample and what needs to change in the design.",
-          "Once a process is selected, DFAM becomes critical. Designers need to understand how their requirements translate into a physical part and where the selected technology has strengths or limitations. Sample parts and concept validation help establish a baseline for expectations, particularly when someone is comparing additive results with traditional manufacturing or an earlier experience with entry-level FDM.",
-          "Technical direction and the production plan matter because the printer alone does not determine the outcome. As in traditional manufacturing, build setup, orientation, nesting, support strategy, processing, cleaning, finishing, handling, and inspection can affect the result in different ways.",
+          "Where will the part be used? How will it be handled? Which dimensions or surfaces determine whether it works? My SPIN Selling training helps me guide that conversation with the customer. The answers, along with budget and quantity, define what a sample needs to prove.",
+        ],
+      },
+      {
+        heading: "Matching the design to the process",
+        paragraphs: [
+          "A critical surface is a good example. Build orientation affects where supports touch the part, how easily the team can remove them and whether the surface needs finishing. Those decisions can change which process makes sense for the job.",
+          "During a design review, I weigh material behaviour, geometry and tolerances against the capabilities of each technology. Sometimes a design change makes the current process viable. Other parts are better suited to a different technology.",
+        ],
+      },
+      {
+        heading: "From sample builds to repeatable production",
+        paragraphs: [
+          "The printer alone does not determine the outcome. A sample lets the customer check fit and function while the production team evaluates the work involved in building, finishing and inspecting the required quantity.",
         ],
       },
       {
@@ -75,9 +99,8 @@ export const workEntries: WorkEntry[] = [
       {
         heading: "Choosing a process for assembly-line parts",
         paragraphs: [
-          "Across several manufacturing applications, customers had initially limited their options because earlier FDM experience shaped what they expected from additive manufacturing. In one recurring type of assembly-line application, warping and dimensional problems were caused by a combination of technology selection, design gaps, and print setup.",
-          "Changes to the print setup helped stabilize the existing FDM application. To assess whether HP Multi Jet Fusion would better suit the part, I guided the design review and sample builds. Reviewing those samples with the customer clarified the operating requirements and gave the production team a revised plan.",
-          "The result was a more successful part and a transition away from a project that was close to being abandoned. Improved confidence in the application also supported wider consideration of additive manufacturing.",
+          "An assembly-line application was close to being abandoned after repeated warping and dimensional problems. The first decision was which issues could be resolved through changes to the FDM setup and which warranted a different process.",
+          "Changes to the setup helped stabilize the existing parts. I then guided a design review and HP Multi Jet Fusion sample builds. Reviewing the parts with the customer clarified the operating requirements and gave the team a revised production plan that kept the project moving.",
         ],
       },
     ],
