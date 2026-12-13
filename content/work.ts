@@ -42,8 +42,8 @@ export const workEntries: WorkEntry[] = [
     slug: "additive-application-judgment",
     title: "Additive application judgment",
     summary:
-      "Warping in an assembly-line part called for changes to the print setup and a closer look at whether HP MJF could do the job.",
-    cardSummary: "I helped stabilize a warped assembly-line part and evaluated HP Multi Jet Fusion with the customer. Sample builds gave production a revised plan.",
+      "Assembly-line parts warped or fell outside dimensional requirements. I needed to determine which issues came from the design or print setup and which reflected the limits of FDM.",
+    cardSummary: "I improved printability by matching each part’s design and dimensional requirements to the right process. I used HP Multi Jet Fusion sample builds to evaluate alternatives with the customer.",
     status: "Professional practice",
     role: "Application discovery, technical direction, DFAM, validation, and production planning",
     featured: false,
@@ -73,7 +73,7 @@ export const workEntries: WorkEntry[] = [
         ],
       },
       {
-        heading: "A generalized application example",
+        heading: "Choosing a process for assembly-line parts",
         paragraphs: [
           "Across several manufacturing applications, customers had initially limited their options because earlier FDM experience shaped what they expected from additive manufacturing. In one recurring type of assembly-line application, warping and dimensional problems were caused by a combination of technology selection, design gaps, and print setup.",
           "I helped stabilize the existing FDM application by adjusting the print setup, then guided the evaluation of HP MJF through design input and sample builds. Working through those samples with the customer helped clarify the operating requirements and gave the production team a revised plan it could carry out.",

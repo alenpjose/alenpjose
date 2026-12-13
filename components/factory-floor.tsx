@@ -22,8 +22,8 @@ const stations = [
   {
     name: "Additive manufacturing",
     slug: "additive-application-judgment",
-    link: "Read the application case",
-    detail: "When parts warped, I adjusted the FDM setup and worked with the customer to test HP Multi Jet Fusion.",
+    link: "Explore process selection",
+    detail: "I improved part printability by identifying where FDM fell short and moving those parts to a better-suited process.",
     drawing: (
       <>
         {/* MJF print station with a recessed build-unit bay and removable cart. */}
