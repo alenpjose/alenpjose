@@ -3,7 +3,7 @@ import { twinIdentity } from "@/content/twin";
 import type { Metadata } from "next";
 import { ResumeLink } from "@/components/resume-link";
 
-const description = "Alen P. Jose on curiosity, learning from people on the production floor, and what studying software and AI has taught him about his own assumptions.";
+const description = "Alen P. Jose on curiosity, mechanical engineering, additive manufacturing, and learning from how work happens on the production floor.";
 
 export const metadata: Metadata = {
   title: "About",
@@ -37,8 +37,8 @@ export default function AboutPage() {
     </section>
     <section className="contact-band page-section" id="contact">
       <div>
-        <h2>Let’s talk</h2>
-        <p>What are you trying to figure out? I’d be glad to compare notes.</p>
+        <h2>Let’s continue the conversation</h2>
+        <p>I’d like to hear what you’re working on in additive manufacturing, production systems, or technology for the shop floor.</p>
       </div>
       <div className="contact-links">
         <a href="mailto:alenpjose@gmail.com">alenpjose@gmail.com</a>

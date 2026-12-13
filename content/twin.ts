@@ -52,12 +52,10 @@ export const twinIdentity = {
   about: {
     title: "For the love of learning",
     paragraphs: [
-      "Sometimes I learn because something needs to be fixed. Other times, something works perfectly well and I’m curious enough to want to know why.",
-      "When I encounter something I do not understand, I begin by identifying the gaps. Often, the hardest part is recognizing which of my own assumptions I’ve stopped questioning.",
-      "Mechanical engineering gave me a way to take a problem apart. Working in additive manufacturing taught me to put the pieces back together. A small change in how a part is designed can make life considerably easier, or harder, for the person who has to finish it.",
-      "It is easy for a documented process to drift away from the way work is actually performed. Since moving into production management, I’ve become particularly interested in that gap. When someone takes an extra step that I hadn’t accounted for, I want to know what they’ve learned that I’ve missed.",
-      "Lately, I’ve been learning to write software through books, courses and a fair amount of experimentation with AI. One of my favourite ways to learn is to take something that works, change one assumption and see whether I can explain what happens next.",
-      "Making a tool run is useful, but understanding why it works, where it fails, and when it should not be used matters more.",
+      "Questions have driven humanity toward progress, and they have had the same effect on me as an individual. Learning, whether it is needed to adapt, improve, correct, or absorb something unfamiliar, remains a basic driver of progress.",
+      "When I encounter something I do not understand, I begin by identifying the gaps. This often means taking apart assumptions, understanding what is missing, and rebuilding the pieces into a clearer view of the whole. Making a tool run is useful, but understanding why it works, where it fails, and when it should not be used matters more.",
+      "My mechanical-engineering background shaped how I approach physical systems and technical requirements. Additive manufacturing connected that foundation with design, materials, equipment, post-processing, production planning, customer education, and operating judgment. Software and AI are becoming additional ways to work on those systems, not replacements for understanding them.",
+      "It is easy for a documented process to drift away from the way work is actually performed. I try to identify those points through observation and introspection, then improve the system recursively until it reflects the real flow. That approach applies to machines, workflows, people, and organizations.",
     ],
   },
   credentials: [
