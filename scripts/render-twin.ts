@@ -54,11 +54,8 @@ export function renderTwin(date: string, heuristics = twinHeuristics): string {
     ...projectEntries.flatMap((entry) => [`### ${plain(entry.title)}`, `**${plain(entry.status)}**`, ...entryBody(entry)]),
     ...(heuristics.length ? ["## How Alen reasons", ...heuristics.flatMap((item) => [`### ${plain(item.title)}`, plain(item.body)])] : []),
     "## About Alen",
-    plain(identity.about.intro),
-    ...identity.about.story.flatMap(({ heading, paragraphs }) => [
-      `### ${plain(heading)}`,
-      ...paragraphs.map(plain),
-    ]),
+    `### ${plain(identity.about.title)}`,
+    ...identity.about.paragraphs.map(plain),
     "## Education and credentials",
     identity.credentials.map(([title, note]) => `- **${plain(title)}** — ${plain(note)}`).join("\n"),
     `### ${identity.developmentArea.title}`,

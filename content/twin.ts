@@ -50,36 +50,14 @@ export const twinIdentity = {
     },
   ],
   about: {
-    intro: "I manage additive manufacturing at Designfusion in Toronto. My team produces about 70,000 parts a year, but sometimes the most important decision of the day comes down to a handful of them.",
-    story: [
-      {
-        heading: "Which parts do you need first?",
-        paragraphs: [
-          "When two customers need their orders expedited, that’s often my first question. A line might be waiting on just a few parts. If the materials and printing processes are compatible, we can sometimes put both customers’ most urgent parts in the same build.",
-          "Before committing to a delivery date, I check who can finish and inspect those parts when they come off the printer. That last step can change what we promise.",
-        ],
-        href: "/work/production-leadership",
-        link: "How I plan around competing deadlines",
-      },
-      {
-        heading: "From designing parts to planning production",
-        paragraphs: [
-          "My background is in mechanical engineering. As an applications specialist, I worked with customers to understand where a part would be used, what loads it would carry and how it might fail. Servicing printers gave me a second perspective on those decisions. A design that works on a sample build still has to work across machines and shifts.",
-          "At Designfusion, that work grew to include supplier coordination, scheduling and leading the people running production. In July 2026, I became Production Manager.",
-        ],
-        href: "/work/additive-application-judgment",
-        link: "How I choose a manufacturing process",
-      },
-      {
-        heading: "What’s worth building in-house?",
-        paragraphs: [
-          "Building an ERP prototype helped us decide how orders should move through production. It also made the cost of maintaining our own software clear. I wanted the team to spend its time improving production, so I chose Phasio and led the rollout.",
-          "A smaller problem called for a different decision. For Slip Maker, I used a local AI model to read purchase orders so customer documents could stay on site. When a quantity looks wrong, the person preparing the slip can check the source and correct it before the job starts.",
-          "That’s where my interest in software and AI comes from. I like sitting down with the people doing a job, finding out where they lose time and building something they can put to use on the next shift.",
-        ],
-        href: "/#automation",
-        link: "Explore the automation projects",
-      },
+    title: "For the love of learning",
+    paragraphs: [
+      "Sometimes I learn because something needs to be fixed. Other times, something works perfectly well and I’m curious enough to want to know why.",
+      "When I encounter something I do not understand, I begin by identifying the gaps. Often, the hardest part is recognizing which of my own assumptions I’ve stopped questioning.",
+      "Mechanical engineering gave me a way to take a problem apart. Working in additive manufacturing taught me to put the pieces back together. A small change in how a part is designed can make life considerably easier, or harder, for the person who has to finish it.",
+      "It is easy for a documented process to drift away from the way work is actually performed. Since moving into production management, I’ve become particularly interested in that gap. When someone takes an extra step that I hadn’t accounted for, I want to know what they’ve learned that I’ve missed.",
+      "Lately, I’ve been learning to write software through books, courses and a fair amount of experimentation with AI. One of my favourite ways to learn is to take something that works, change one assumption and see whether I can explain what happens next.",
+      "Making a tool run is useful, but understanding why it works, where it fails, and when it should not be used matters more.",
     ],
   },
   credentials: [

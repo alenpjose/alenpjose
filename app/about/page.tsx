@@ -3,7 +3,7 @@ import { twinIdentity } from "@/content/twin";
 import type { Metadata } from "next";
 import { ResumeLink } from "@/components/resume-link";
 
-const description = "Meet Alen P. Jose, a Toronto production manager whose work spans additive manufacturing, engineering, ERP implementation and shop-floor automation.";
+const description = "Alen P. Jose on curiosity, learning from people on the production floor, and what studying software and AI has taught him about his own assumptions.";
 
 export const metadata: Metadata = {
   title: "About",
@@ -16,23 +16,16 @@ export default function AboutPage() {
   return <>
     <article className="about-page page-section">
       <header>
-        <p className="eyebrow">Production Manager · Toronto, Canada</p>
-        <h1>{name}</h1>
-        <p className="lede">{about.intro}</p>
-        <div className="button-row">
-          <ResumeLink className="button button-primary">Download résumé</ResumeLink>
-          <Link className="button button-secondary" href="/work#career">Career history</Link>
-        </div>
+        <p className="eyebrow">About {name}</p>
+        <h1>{about.title}</h1>
       </header>
-      {about.story.map(({ heading, paragraphs, href, link }) => (
-        <section className="about-story" key={href}>
-          <h2>{heading}</h2>
-          <div>
-            {paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-            <Link className="text-link" href={href}>{link} →</Link>
-          </div>
-        </section>
-      ))}
+      <div className="about-essay">
+        {about.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+        <div className="button-row">
+          <Link className="text-link" href="/work#career">Career history →</Link>
+          <ResumeLink className="text-link">Download résumé ↓</ResumeLink>
+        </div>
+      </div>
     </article>
     <section className="page-section about-credentials" aria-labelledby="credentials-heading">
       <h2 id="credentials-heading">Education and professional development</h2>
@@ -45,7 +38,7 @@ export default function AboutPage() {
     <section className="contact-band page-section" id="contact">
       <div>
         <h2>Let’s talk</h2>
-        <p>If you’re hiring for a manufacturing team, I’d love to hear what you’re making and where production gets difficult.</p>
+        <p>What are you trying to figure out? I’d be glad to compare notes.</p>
       </div>
       <div className="contact-links">
         <a href="mailto:alenpjose@gmail.com">alenpjose@gmail.com</a>
