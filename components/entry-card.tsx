@@ -28,7 +28,7 @@ export function EntryCard({
           <li key={topic}>{topic}</li>
         ))}
       </ul>
-      {href && <span className="card-link">Read more →</span>}
+      {href && <span className="card-link">{href.startsWith("/work/") ? "Read case study" : "Explore project"} →</span>}
     </>
   );
 

@@ -30,6 +30,12 @@ export function EntryDetail({ entry, closingArtifact }: { entry: WorkEntry | Pro
         <p className="eyebrow">{entry.status}</p>
         <h1>{entry.title}</h1>
         <p className="lede">{entry.summary}</p>
+        {"role" in entry && (
+          <aside className="case-result">
+            <strong>{entry.slug === "production-leadership" ? "Scheduling approach" : "What changed"}</strong>
+            <p>{entry.cardSummary}</p>
+          </aside>
+        )}
         {!closingArtifact && facts}
       </header>
 
@@ -68,7 +74,7 @@ export function EntryDetail({ entry, closingArtifact }: { entry: WorkEntry | Pro
 
       {"repository" in entry && entry.repository && (
         <p className="detail-action">
-          <a href={entry.repository} target="_blank" rel="noreferrer">View the public repository ↗</a>
+          <a href={entry.repository} target="_blank" rel="noreferrer">View the public repository <span className="outbound" aria-hidden="true">→</span></a>
         </p>
       )}
     </>

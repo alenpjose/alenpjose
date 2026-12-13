@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return <>
     <article className="about-page page-section">
-      <header><h1>For the love of learning</h1></header>
+      <header><h1>From engineering to production leadership</h1></header>
       <div className="about-prose">
         {twinIdentity.about.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
       </div>
@@ -26,8 +26,8 @@ export default function AboutPage() {
       </div>
       <div className="contact-links">
         <a href="mailto:alenpjose@gmail.com">alenpjose@gmail.com</a>
-        <a href="https://www.linkedin.com/in/alenpjose" target="_blank" rel="noreferrer">LinkedIn ↗</a>
-        <a href="https://github.com/alenpjose" target="_blank" rel="noreferrer">GitHub ↗</a>
+        <a href="https://www.linkedin.com/in/alenpjose" target="_blank" rel="noreferrer">LinkedIn <span className="outbound" aria-hidden="true">→</span></a>
+        <a href="https://github.com/alenpjose" target="_blank" rel="noreferrer">GitHub <span className="outbound" aria-hidden="true">→</span></a>
         <ResumeLink>Résumé ↓</ResumeLink>
       </div>
     </section>

@@ -29,8 +29,8 @@ export function ProfessionalTwin() {
   return (
     <section className="page-section twin-section" id="professional-twin" aria-labelledby="twin-heading">
       <p className="eyebrow">Professional profile · Beta</p>
-      <h2 id="twin-heading">Ask about the work</h2>
-      <p className="lede">If you’d like to ask how I made a decision or how my experience fits a role, you can take this profile into an AI assistant.</p>
+      <h2 id="twin-heading">How does my experience fit your role?</h2>
+      <p className="lede">Bring a job description to your AI assistant. Ask which requirements my work supports, where the gaps are and what to explore in an interview.</p>
       <p>Copy the prompt and profile, then paste them into an assistant. The prompt-only option requires web access.</p>
       <div className="twin-copy-actions" aria-label="Copy options">
         <button className="button button-primary" type="button" onClick={copyPromptAndProfile}>Copy prompt + profile</button>
@@ -38,7 +38,7 @@ export function ProfessionalTwin() {
       </div>
       <div className="button-row" aria-label="Open an AI assistant">
         {twinAssistantLinks.map(({ label, href }) => (
-          <a className="button button-secondary" key={label} href={href} target="_blank" rel="noopener noreferrer">{label} ↗</a>
+          <a className="button button-secondary" key={label} href={href} target="_blank" rel="noopener noreferrer">{label} <span className="outbound" aria-hidden="true">→</span></a>
         ))}
       </div>
       <p className="twin-copy-status" role="status" aria-live="polite">{copyStatus}</p>
