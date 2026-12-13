@@ -1,8 +1,9 @@
+import Link from "next/link";
 import { twinIdentity } from "@/content/twin";
 import type { Metadata } from "next";
 import { ResumeLink } from "@/components/resume-link";
 
-const description = "Alen P. Jose on curiosity, mechanical engineering, additive manufacturing, and learning from how work happens on the production floor.";
+const description = "Meet Alen P. Jose, a Toronto production manager whose work spans additive manufacturing, engineering, ERP implementation and shop-floor automation.";
 
 export const metadata: Metadata = {
   title: "About",
@@ -11,18 +12,40 @@ export const metadata: Metadata = {
 };
 
 export default function AboutPage() {
+  const { about, credentials, name } = twinIdentity;
   return <>
     <article className="about-page page-section">
-      <header><h1>From engineering to production leadership</h1></header>
-      <div className="about-prose">
-        {twinIdentity.about.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-      </div>
+      <header>
+        <p className="eyebrow">Production Manager · Toronto, Canada</p>
+        <h1>{name}</h1>
+        <p className="lede">{about.intro}</p>
+        <div className="button-row">
+          <ResumeLink className="button button-primary">Download résumé</ResumeLink>
+          <Link className="button button-secondary" href="/work#career">Career history</Link>
+        </div>
+      </header>
+      {about.story.map(({ heading, paragraphs, href, link }) => (
+        <section className="about-story" key={href}>
+          <h2>{heading}</h2>
+          <div>
+            {paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+            <Link className="text-link" href={href}>{link} →</Link>
+          </div>
+        </section>
+      ))}
     </article>
-    <section className="page-section" aria-labelledby="credentials-heading"><p className="eyebrow">Background</p><h2 id="credentials-heading">Education and professional development.</h2><div className="credentials-grid">{twinIdentity.credentials.map(([title, note]) => <div key={title}><strong>{title}</strong><span>{note}</span></div>)}</div></section>
+    <section className="page-section about-credentials" aria-labelledby="credentials-heading">
+      <h2 id="credentials-heading">Education and professional development</h2>
+      <div className="credentials-grid">
+        {credentials.map(([title, note]) => (
+          <div key={title}><strong>{title}</strong><span>{note}</span></div>
+        ))}
+      </div>
+    </section>
     <section className="contact-band page-section" id="contact">
       <div>
-        <h2>Let’s continue the conversation</h2>
-        <p>I’d like to hear what you’re working on in additive manufacturing, production systems, or technology for the shop floor.</p>
+        <h2>Let’s talk</h2>
+        <p>If you’re hiring for a manufacturing team, I’d love to hear what you’re making and where production gets difficult.</p>
       </div>
       <div className="contact-links">
         <a href="mailto:alenpjose@gmail.com">alenpjose@gmail.com</a>

@@ -49,12 +49,39 @@ export const twinIdentity = {
       ],
     },
   ],
-  about: [
-    "I studied mechanical engineering and started working with customers on additive manufacturing applications. Choosing a process meant understanding what a part had to do, how it could fail and whether we could produce it consistently.",
-    "At Designfusion, my responsibilities grew from applications and equipment troubleshooting to coordinating suppliers, planning production and leading people. In July 2026 I became Production Manager.",
-    "One question keeps drawing me into software. What does the next person on shift need to know? Following an order across shifts led me to pilot a workflow, select a manufacturing ERP and build a dashboard the team uses to set priorities.",
-    "I’m still learning where AI can help. For a task like drafting a production slip, I want to know what the tool might miss and how the person using it can check the result.",
-  ],
+  about: {
+    intro: "I manage additive manufacturing at Designfusion in Toronto. My team produces about 70,000 parts a year, but sometimes the most important decision of the day comes down to a handful of them.",
+    story: [
+      {
+        heading: "Which parts do you need first?",
+        paragraphs: [
+          "When two customers need their orders expedited, that’s often my first question. A line might be waiting on just a few parts. If the materials and printing processes are compatible, we can sometimes put both customers’ most urgent parts in the same build.",
+          "Before committing to a delivery date, I check who can finish and inspect those parts when they come off the printer. That last step can change what we promise.",
+        ],
+        href: "/work/production-leadership",
+        link: "How I plan around competing deadlines",
+      },
+      {
+        heading: "From designing parts to planning production",
+        paragraphs: [
+          "My background is in mechanical engineering. As an applications specialist, I worked with customers to understand where a part would be used, what loads it would carry and how it might fail. Servicing printers gave me a second perspective on those decisions. A design that works on a sample build still has to work across machines and shifts.",
+          "At Designfusion, that work grew to include supplier coordination, scheduling and leading the people running production. In July 2026, I became Production Manager.",
+        ],
+        href: "/work/additive-application-judgment",
+        link: "How I choose a manufacturing process",
+      },
+      {
+        heading: "What’s worth building in-house?",
+        paragraphs: [
+          "Building an ERP prototype helped us decide how orders should move through production. It also made the cost of maintaining our own software clear. I wanted the team to spend its time improving production, so I chose Phasio and led the rollout.",
+          "A smaller problem called for a different decision. For Slip Maker, I used a local AI model to read purchase orders so customer documents could stay on site. When a quantity looks wrong, the person preparing the slip can check the source and correct it before the job starts.",
+          "That’s where my interest in software and AI comes from. I like sitting down with the people doing a job, finding out where they lose time and building something they can put to use on the next shift.",
+        ],
+        href: "/#automation",
+        link: "Explore the automation projects",
+      },
+    ],
+  },
   credentials: [
   ["Bachelor of Engineering, Mechanical Engineering", "MG University · WES Canadian equivalency"],
   ["Mechanical Engineering Technology: Design", "Centennial College · High Honours"],
