@@ -103,7 +103,9 @@ test("static Next.js portfolio routes", { timeout: 90_000 }, async () => {
     assert.match(home, /href="\/resume.pdf" download="Alen-P-Jose-Resume.pdf">Download résumé<\/a>/);
     assert.match(home, /Production Manager · Toronto, Canada/);
     assert.match(home, /href="\/#contact"/);
-    const journey = ["Leading a manufacturing ERP rollout", "Maintenance and error traceability", "Career progression", "UtilityOps Readiness", "Professional profile · Beta"];
+    const journey = ["Leading a manufacturing ERP rollout", "Maintenance and error traceability",
+      "AI and automation on the shop floor", "An in-house ERP prototype", "Keeping order data local", "A live shift handover",
+      "Career progression", "UtilityOps Readiness", "Professional profile · Beta"];
     let previous = -1;
     for (const label of journey) {
       const position = home.indexOf(label);

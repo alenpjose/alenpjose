@@ -374,3 +374,13 @@ a.entry-card:hover { border-color: var(--accent); transform: translateY(-3px); }
   #station-case a { flex: none; }
   #station-case { flex-direction: column; gap: 10px; align-items: start; padding: 16px; font-size: .94rem; }
 }
+
+.automation { padding-block: clamp(42px, 5vw, 76px); scroll-margin-top: 86px; }
+.automation h2 { max-width: none; text-wrap: balance; }
+.automation-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(24px, 3vw, 48px); }
+.automation-grid article { border-top: 2px solid var(--accent); padding-top: 20px; font-size: 1rem; }
+.automation-grid h3 { font-size: clamp(1.35rem, 1.8vw, 1.65rem); margin-bottom: 16px; }
+.automation-grid p:last-child { margin-bottom: 0; }
+@media (max-width: 900px) {
+  .automation-grid { grid-template-columns: 1fr; }
+}

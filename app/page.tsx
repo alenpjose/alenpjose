@@ -5,6 +5,7 @@ import Link from "next/link";
 import { EntryCard } from "@/components/entry-card";
 import { ProfessionalTwin } from "@/components/professional-twin";
 import { ResumeLink } from "@/components/resume-link";
+import { automationProjects } from "@/content/automation";
 import { projectEntries } from "@/content/projects";
 import { workEntries } from "@/content/work";
 
@@ -53,6 +54,20 @@ export default function Home() {
               <p>{entry.cardSummary}</p>
               <span aria-hidden="true">→</span>
             </Link>
+          ))}
+        </div>
+      </section>
+
+      <section className="page-section automation" id="automation" aria-labelledby="automation-heading">
+        <h2 id="automation-heading">AI and automation on the shop floor</h2>
+        <div className="automation-grid">
+          {automationProjects.map(({ method, title, description, decision }) => (
+            <article key={method}>
+              <p className="eyebrow">{method}</p>
+              <h3>{title}</h3>
+              <p>{description}</p>
+              <p>{decision}</p>
+            </article>
           ))}
         </div>
       </section>
