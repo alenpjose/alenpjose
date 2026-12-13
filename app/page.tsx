@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { BuildFigure } from "@/components/build-figure";
+import { FactoryFloor } from "@/components/factory-floor";
 import { twinIdentity } from "@/content/twin";
 import Link from "next/link";
 import { EntryCard } from "@/components/entry-card";
@@ -26,7 +26,7 @@ export default function Home() {
             <a className="text-link" href="https://www.linkedin.com/in/alenpjose">LinkedIn <span className="outbound" aria-hidden="true">→</span></a>
           </div>
         </div>
-        <BuildFigure />
+        <FactoryFloor />
       </section>
 
       <section className="page-section selected-work" aria-labelledby="selected-work-heading">
