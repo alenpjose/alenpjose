@@ -8,7 +8,7 @@ const stations = [
     name: "Production planning",
     slug: "production-workflow-control",
     link: "Explore the ERP rollout",
-    detail: "At shift change, a live Phasio dashboard shows the team which orders need attention first.",
+    detail: "After piloting a tool I built in-house, I evaluated ERP platforms, implemented Phasio for additive manufacturing and trained the production team.",
     drawing: (
       <>
         <rect x="29" y="13" width="122" height="65" rx="4" />
@@ -23,7 +23,7 @@ const stations = [
     name: "Additive manufacturing",
     slug: "additive-application-judgment",
     link: "Explore process selection",
-    detail: "Some parts pushed FDM beyond its limits. Matching the printing process to each part’s geometry improved printability.",
+    detail: "How will the part be used? Its engineering requirements, material properties and production feasibility guide the choice of printing technology.",
     drawing: (
       <>
         {/* MJF print station with a recessed build-unit bay and removable cart. */}

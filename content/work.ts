@@ -6,9 +6,9 @@ export const workEntries: WorkEntry[] = [
     title: "Leading a manufacturing ERP rollout",
     summary:
       "At shift change, the next person needed to know which jobs had moved, what was due first, and which parts had to be printed again. The answers could be in an email, a spreadsheet, a paper note, or a phone call. I wanted the next shift to be able to pick up an order without having to piece its history together.",
-    cardSummary: "I led the move to Phasio, trained the floor team and built a live dashboard. Each shift now has the order history it needs to prioritize jobs and schedule reprints.",
+    cardSummary: "A shop-floor trial of my own workflow tool helped define what we needed from an ERP. I selected Phasio, a platform built for additive manufacturing, and led data migration, workflow configuration and staff training.",
     status: "Deployed production system",
-    role: "ERP selection, rollout, and ongoing production workflow ownership",
+    role: "In-house prototyping, ERP evaluation, implementation, staff training and ongoing workflow ownership",
     featured: true,
     topics: ["Manufacturing ERP", "Phasio", "Shop-floor visibility", "Workflow adoption"],
     evidenceLevel: "ERP workflow and job dashboard used in production",

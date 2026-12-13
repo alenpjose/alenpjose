@@ -336,8 +336,8 @@ a.entry-card:hover { border-color: var(--accent); transform: translateY(-3px); }
   font: inherit;
   color: #535e66;
   background: transparent;
-  border: 0;
-  border-top: 2px solid var(--line);
+  border: 2px solid transparent;
+  border-top-color: var(--line);
   cursor: pointer;
   transition: color .2s, border-color .2s;
 }
@@ -349,16 +349,6 @@ a.entry-card:hover { border-color: var(--accent); transform: translateY(-3px); }
 .stations button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
 .stations button[aria-pressed="true"] .station-label span { text-decoration: underline; text-underline-offset: 5px; }
 .stations button:is(:hover, :focus-visible) { color: var(--accent); background: #17447708; }
-.stations button:not(:last-child)::after {
-  content: "";
-  position: absolute;
-  width: 22%;
-  right: -11%;
-  bottom: 40%;
-  height: 1px;
-  background: #acb7bc;
-  pointer-events: none;
-}
 /* Reserve the tallest description so selecting a station keeps the link still. */
 .station-descriptions { display: grid; }
 .station-descriptions p { grid-area: 1 / 1; }
@@ -381,7 +371,6 @@ a.entry-card:hover { border-color: var(--accent); transform: translateY(-3px); }
   .stations { grid-template-columns: repeat(2, 1fr); }
   .stations button { grid-template-rows: 3.6rem auto; gap: 6px; padding: 12px 2px; }
   .stations svg { width: 112px; }
-  .stations button::after { display: none; }
   #station-case a { flex: none; }
   #station-case { flex-direction: column; gap: 10px; align-items: start; padding: 16px; font-size: .94rem; }
 }
