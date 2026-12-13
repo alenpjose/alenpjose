@@ -100,7 +100,7 @@ h3 { font-size: clamp(1.35rem, 2.2vw, 2rem); }
 .button-secondary { border-color: var(--accent); }
 .button-secondary:hover { background: var(--paper); }
 
-.about-prose p, .detail-body p { margin-bottom: 1.4em; }
+.detail-body p { margin-bottom: 1.4em; }
 
 .selected-work.page-section, .work-cases.page-section { padding-block: clamp(30px, 4vw, 56px) clamp(46px, 6vw, 84px); }
 .selected-work > h2, .work-cases > h2 { margin-bottom: 20px; font-size: clamp(1.65rem, 2.6vw, 2.35rem); }
@@ -210,9 +210,22 @@ a.entry-card:hover { border-color: var(--accent); transform: translateY(-3px); }
 .detail-action { max-width: 780px; margin: 30px auto 0; }
 .detail-action a { color: var(--accent-dark); font-weight: 800; }
 
-.about-page { display: grid; grid-template-columns: 0.7fr 1.3fr; gap: 10vw; }
-.about-page h1 { font-size: clamp(2.25rem, 4.6vw, 4.5rem); }
-.about-prose { max-width: 720px; padding-top: 40px; font-size: 1.08rem; }
+.about-page, .about-credentials { padding-block: clamp(44px, 5vw, 72px); }
+.about-page {
+  display: grid;
+  grid-template-columns: 1fr 1.75fr;
+  gap: 7%;
+}
+.about-page h1 { font-size: clamp(2.6rem, 4.7vw, 4.5rem); text-wrap: balance; margin: 0; }
+.about-essay { max-width: 66ch; line-height: 1.72; }
+.about-essay p { margin-bottom: 1.25em; }
+.about-essay p:first-child { font-size: clamp(1.25rem, 1.8vw, 1.55rem); line-height: 1.45; }
+.about-essay .button-row { margin-top: 30px; gap: 24px; font-size: .95rem; }
+.about-credentials h2 {
+  margin: 0;
+  font-size: clamp(1.65rem, 2.65vw, 2.4rem);
+  text-wrap: balance;
+}
 .credentials-grid { display: grid; grid-template-columns: repeat(2, 1fr); margin-top: 42px; border-top: 1px solid var(--ink); }
 .credentials-grid div { display: grid; gap: 7px; padding: 24px 0; border-bottom: 1px solid var(--line); }
 .credentials-grid div:nth-child(odd) { padding-right: 24px; }
@@ -251,7 +264,8 @@ a.entry-card:hover { border-color: var(--accent); transform: translateY(-3px); }
   .primary-navigation a { padding: 12px 0; border-bottom: 1px solid var(--line); }
   .primary-navigation a[aria-current="page"]::after { display: none; }
   .page-section { padding: 80px 0; }
-  .contact-band, .about-page { grid-template-columns: 1fr; gap: 34px; }
+  .contact-band { grid-template-columns: 1fr; gap: 34px; }
+  .about-page { grid-template-columns: 1fr; gap: 28px; }
   .timeline article { grid-template-columns: 1fr; gap: 20px; }
   .detail-facts { grid-template-columns: 1fr; }
   .detail-facts div + div { padding-left: 0; border-top: 1px solid var(--line); border-left: 0; }
