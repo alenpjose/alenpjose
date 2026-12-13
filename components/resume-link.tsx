@@ -8,7 +8,7 @@ export function ResumeLink({
   className?: string;
 }) {
   return (
-    <a className={className} href="/resume.pdf" download="Alen-P-Jose-Resume.pdf">
+    <a className={className} href="/resume.pdf" download="Alen Jose Resume.pdf">
       {children}
     </a>
   );

@@ -1,5 +1,6 @@
 "use client";
 
+import { ResumeLink } from "./resume-link";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
@@ -52,9 +53,7 @@ export function SiteHeader({ showWriting }: { showWriting: boolean }) {
             </Link>
           ))}
           <Link href="/#contact" onClick={() => setOpen(false)}>Contact</Link>
-          <a href="/resume.pdf" download="Alen-P-Jose-Resume.pdf">
-            Résumé
-          </a>
+          <ResumeLink>Résumé</ResumeLink>
         </nav>
       </div>
     </header>

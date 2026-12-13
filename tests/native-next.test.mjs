@@ -101,7 +101,7 @@ test("static Next.js portfolio routes", { timeout: 90_000 }, async () => {
 
     const home = await (await fetch(baseUrl)).text();
     assert.match(home, /href="\/work\/production-workflow-control">See the ERP rollout<\/a>/);
-    assert.match(home, /href="\/resume.pdf" download="Alen-P-Jose-Resume.pdf">Download résumé<\/a>/);
+    assert.match(home, /href="\/resume.pdf" download="Alen Jose Resume.pdf">Download résumé<\/a>/);
     assert.match(home, /Production Manager · Toronto, Canada/);
     assert.match(home, /href="\/#contact"/);
     assert.match(home, /approximately 70,000 parts a year/);
