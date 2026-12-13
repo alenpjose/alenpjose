@@ -8,7 +8,7 @@ const stations = [
     name: "Production planning",
     slug: "production-workflow-control",
     link: "Explore the ERP rollout",
-    detail: "I led the Phasio rollout and built a live dashboard to help shift leads prioritize orders.",
+    detail: "At shift change, a live Phasio dashboard shows the team which orders need attention first.",
     drawing: (
       <>
         <rect x="29" y="13" width="122" height="65" rx="4" />
@@ -23,7 +23,7 @@ const stations = [
     name: "Additive manufacturing",
     slug: "additive-application-judgment",
     link: "Explore process selection",
-    detail: "I improved part printability by identifying where FDM fell short and moving those parts to a better-suited process.",
+    detail: "Some parts pushed FDM beyond its limits. Matching the printing process to each part’s geometry improved printability.",
     drawing: (
       <>
         {/* MJF print station with a recessed build-unit bay and removable cart. */}
@@ -42,7 +42,7 @@ const stations = [
     name: "Shop-floor operations",
     slug: "slip-maker",
     link: "See Slip Maker",
-    detail: "I built Slip Maker to turn purchase orders into draft production slips that staff could check before starting a job.",
+    detail: "With Slip Maker, preparing a production slip took about 2 minutes instead of 20, including staff review.",
     drawing: (
       <>
         <path d="M23 33V21q0-9 10-9h18v8H34q-3 0-3 4v9M12 33h68v51H12zM12 84l8 8h52l8-8M20 92v18m52-18v18M20 41h52v19H20z" />
@@ -56,7 +56,7 @@ const stations = [
     name: "Quality & reliability",
     slug: "maintenance-error-traceability",
     link: "Explore defect tracing",
-    detail: "I linked print records, machine use and maintenance in SharePoint so technicians could trace a defect back to its build.",
+    detail: "Which machine produced the part? Technicians can trace a defect back to the build and check the machine’s service history.",
     drawing: (
       <>
         <path d="M24 81h132v10H24zM34 91v19h12V91m88 0v19h12V91M37 81V33h10v48m86 0V33h10v48M31 22h118v11H31z" />

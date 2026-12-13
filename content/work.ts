@@ -6,7 +6,7 @@ export const workEntries: WorkEntry[] = [
     title: "Leading a manufacturing ERP rollout",
     summary:
       "At shift change, the next person needed to know which jobs had moved, what was due first, and which parts had to be printed again. The answers could be in an email, a spreadsheet, a paper note, or a phone call. I wanted the next shift to be able to pick up an order without having to piece its history together.",
-    cardSummary: "I led the move to Phasio, trained the floor team and built a live job dashboard. Each shift can now see order history, prioritize jobs and plan reprints.",
+    cardSummary: "I led the move to Phasio, trained the floor team and built a live dashboard. Each shift now has the order history it needs to prioritize jobs and schedule reprints.",
     status: "Deployed production system",
     role: "ERP selection, rollout, and ongoing production workflow ownership",
     featured: true,
@@ -25,8 +25,8 @@ export const workEntries: WorkEntry[] = [
       {
         heading: "What I tried before choosing Phasio",
         paragraphs: [
-          "I mapped how an order moved through production and what people needed to know at each step. Then I put a SharePoint pilot into daily use on the floor. That gave me something to evaluate against: could we link records, keep job status current, and leave the next shift enough detail to carry on? I used what we learned in production to compare platforms and chose Phasio.",
-          "I configured the workflow, migrated the production information it needed, and led documentation and training with the floor team. I stayed responsible for the workflow after the rollout, when it had to hold up to real changes in deadlines and priorities.",
+          "Mapping the path of an order revealed what each shift needed from the last. A SharePoint pilot put those requirements to the test on the floor. Could the team link records, keep job status current and leave enough detail for the next shift? Those tests shaped how I compared platforms and why I chose Phasio.",
+          "For the rollout, I configured the workflow, migrated production records and led documentation and training with the floor team. After launch, I remained responsible for adapting the workflow as deadlines and priorities changed.",
         ],
       },
       {
@@ -43,7 +43,7 @@ export const workEntries: WorkEntry[] = [
     title: "Additive application judgment",
     summary:
       "Assembly-line parts warped or fell outside dimensional requirements. I needed to determine which issues came from the design or print setup and which reflected the limits of FDM.",
-    cardSummary: "I improved printability by matching each part’s design and dimensional requirements to the right process. I used HP Multi Jet Fusion sample builds to evaluate alternatives with the customer.",
+    cardSummary: "HP Multi Jet Fusion sample builds helped the customer assess whether a different process could meet the part’s dimensional requirements. Together, we used the results to revise the production plan.",
     status: "Professional practice",
     role: "Application discovery, technical direction, DFAM, validation, and production planning",
     featured: false,
@@ -76,7 +76,7 @@ export const workEntries: WorkEntry[] = [
         heading: "Choosing a process for assembly-line parts",
         paragraphs: [
           "Across several manufacturing applications, customers had initially limited their options because earlier FDM experience shaped what they expected from additive manufacturing. In one recurring type of assembly-line application, warping and dimensional problems were caused by a combination of technology selection, design gaps, and print setup.",
-          "I helped stabilize the existing FDM application by adjusting the print setup, then guided the evaluation of HP MJF through design input and sample builds. Working through those samples with the customer helped clarify the operating requirements and gave the production team a revised plan it could carry out.",
+          "Changes to the print setup helped stabilize the existing FDM application. To assess whether HP Multi Jet Fusion would better suit the part, I guided the design review and sample builds. Reviewing those samples with the customer clarified the operating requirements and gave the production team a revised plan.",
           "The result was a more successful part and a transition away from a project that was close to being abandoned. Improved confidence in the application also supported wider consideration of additive manufacturing.",
         ],
       },
@@ -87,7 +87,7 @@ export const workEntries: WorkEntry[] = [
     title: "Maintenance and error traceability",
     summary:
       "When a defect turns up, can the next technician trace it back to the build and see what had been happening on that machine?",
-    cardSummary: "I linked machine history, print records and maintenance in SharePoint. Technicians can scan a QR code to log issues and trace defects back to a build.",
+    cardSummary: "Technicians can scan a QR code at the machine to log an issue. The SharePoint system I built connects that record to the print history and recent maintenance.",
     status: "Operational framework",
     role: "System design, SharePoint implementation, rollout, and production ownership",
     featured: false,
@@ -118,8 +118,8 @@ export const workEntries: WorkEntry[] = [
     slug: "slip-maker",
     title: "Slip Maker",
     summary:
-      "Turning purchase orders into production slips took time. I wanted a faster first draft that staff could check before using it on the floor.",
-    cardSummary: "I built a tool that turns purchase orders into draft production slips. Staff reviewed each slip before using it on the floor.",
+      "How much of a production slip could we automate while giving staff a chance to catch errors before printing?",
+    cardSummary: "Slip Maker cut preparation time from roughly 20 minutes to 2 per document. That includes the time staff spent checking quantities and correcting order details.",
     status: "Working internal tool",
     role: "Workflow design, implementation, testing, packaging, and rollout",
     featured: false,

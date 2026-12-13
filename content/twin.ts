@@ -29,7 +29,7 @@ export const twinIdentity = {
       title: "Production Manager",
       place: "Designfusion Inc.",
       paragraphs: [
-        "I plan production and staffing across several additive technologies and work with the team on shift coverage, training, and what to do when a job falls behind. I’m responsible for quality acceptance, maintenance, materials, and inventory as well as the systems we use to keep track of the work. When the floor needs new equipment or software, I make the recommendation for senior management to approve.",
+        "My team runs production across several additive technologies. I plan staffing, coordinate training and work with the team to recover jobs that fall behind schedule. My responsibilities also include quality acceptance, maintenance, materials, inventory and production tracking. When the floor needs new equipment or software, I make the recommendation for senior management to approve.",
       ],
     },
     {
@@ -45,7 +45,7 @@ export const twinIdentity = {
       title: "Student Researcher",
       place: "ARIES Lab, Centennial College",
       paragraphs: [
-        "I supported aerospace-related DMLS research using Altair Inspire. I worked on topology optimization and checked FEA results against hand calculations, alongside technical documentation, planning for physical validation, and work on fixtures and jigs.",
+        "At ARIES Lab, I used Altair Inspire for topology optimization in aerospace DMLS research and checked FEA results against hand calculations. The role also covered technical documentation, planning for physical validation, and work on fixtures and jigs.",
       ],
     },
   ],
