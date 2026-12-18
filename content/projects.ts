@@ -7,7 +7,6 @@ export const projectEntries: ProjectEntry[] = [
     summary:
       "A work order looks ready until you find a missing document. I built a checker to see whether it could surface that blocker and show where it found it.",
     status: "Paused learning build",
-    featured: true,
     hasDetailPage: true,
     topics: ["Retrieval", "Deterministic checks", "Citations", "Human review"],
     evidenceLevel: "Public repository using synthetic demonstration data",
@@ -44,7 +43,6 @@ export const projectEntries: ProjectEntry[] = [
     summary:
       "I wanted a place to keep the link, the note I made about it, and the idea it gave me, then be able to find the connection later.",
     status: "Working invite-only MVP",
-    featured: false,
     hasDetailPage: true,
     topics: ["Knowledge systems", "Information design", "Next.js", "Supabase"],
     evidenceLevel: "Live MVP tested by a small invited group",
@@ -75,7 +73,6 @@ export const projectEntries: ProjectEntry[] = [
     summary:
       "If someone is finishing parts away from a machine, what signal would let them know a cycle has ended?",
     status: "Active hardware experiment",
-    featured: false,
     hasDetailPage: false,
     topics: ["Raspberry Pi", "Sensors", "Local signals", "Human factors"],
     evidenceLevel: "Idea and hardware trials",
@@ -92,7 +89,6 @@ export const projectEntries: ProjectEntry[] = [
     summary:
       "An early human-centred concept exploring how AI might help with a deeply difficult problem affecting ordinary people.",
     status: "Early concept",
-    featured: false,
     hasDetailPage: false,
     topics: ["Human-centred concept", "Accessible interaction"],
     evidenceLevel: "Notes and requirements only",

@@ -44,7 +44,6 @@ export type ProjectEntry = {
   title: string;
   summary: string;
   status: string;
-  featured: boolean;
   hasDetailPage: boolean;
   topics: string[];
   evidenceLevel: string;

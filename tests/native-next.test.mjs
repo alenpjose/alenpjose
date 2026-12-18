@@ -55,7 +55,7 @@ test("static Next.js portfolio routes", { timeout: 90_000 }, async () => {
     await waitForServer(server, () => output);
 
     const routes = new Map([
-      ["/", "Keeping additive production moving"],
+      ["/", "I run production and build the systems behind it"],
       ["/work", "Additive manufacturing operations"],
       ["/work/additive-application-judgment", "The printer alone does not determine"],
       ["/work/production-workflow-control", "Leading a manufacturing ERP rollout"],
@@ -99,9 +99,22 @@ test("static Next.js portfolio routes", { timeout: 90_000 }, async () => {
     assert.equal(await versionedProfile.text(), await (await fetch(`${baseUrl}/twin.md`)).text());
 
     const home = await (await fetch(baseUrl)).text();
-    assert.match(home, /href="\/work\/production-workflow-control">See the ERP rollout<\/a>/);
+    assert.ok(home.includes('href="/projects">Independent projects</a>'));
     assert.match(home, /href="\/resume.pdf" download="Alen-P-Jose-Resume.pdf">Download résumé<\/a>/);
-    assert.ok(home.indexOf("Leading a manufacturing ERP rollout") < home.indexOf("UtilityOps Readiness"));
+    const map = home.match(/<nav class="production-map".*?<\/nav>/s)?.[0];
+    assert.ok(map);
+    const destinations = [...map.matchAll(/href="([^"]+)"/g)].map((match) => match[1]);
+    const caseLinks = [...home.matchAll(/<a [^>]*href="(\/work\/[^"]+)"/g)].map((match) => match[1]);
+    assert.deepEqual(caseLinks, [...new Set(destinations)], "Each case study should appear only once, in the diagram");
+    assert.deepEqual(new Set(destinations), new Set([...routes.keys()].filter((path) => path.startsWith("/work/"))));
+    for (const article of publishedArticles) {
+      assert.ok(home.includes(`href="/writing/${article.slug}"`));
+      const page = await (await fetch(`${baseUrl}/writing/${article.slug}`)).text();
+      assert.ok(page.includes(article.title));
+      for (const section of article.sections) {
+        if (section.heading) assert.ok(page.includes(section.heading));
+      }
+    }
 
     const erp = await (await fetch(`${baseUrl}/work/production-workflow-control`)).text();
     const dashboard = erp.indexOf('<figure class="dashboard-reconstruction"');
@@ -109,6 +122,7 @@ test("static Next.js portfolio routes", { timeout: 90_000 }, async () => {
     const walkthrough = erp.indexOf("<video");
     const disclosures = erp.indexOf('<details class="case-evidence"');
     assert.match(erp, /At shift change, the next person needed to know/);
+    assert.match(erp, /split a batch into separate shipments/);
     assert.ok(dashboard > erp.indexOf("I built a dashboard that pulls live job data"));
     assert.ok(dashboard < walkthroughCaption && walkthroughCaption < walkthrough && disclosures > walkthrough);
 

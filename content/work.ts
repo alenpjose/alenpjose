@@ -6,14 +6,14 @@ export const workEntries: WorkEntry[] = [
     title: "Leading a manufacturing ERP rollout",
     summary:
       "At shift change, the next person needed to know which jobs had moved, what was due first, and which parts had to be printed again. The answers could be in an email, a spreadsheet, a paper note, or a phone call. I wanted the next shift to be able to pick up an order without having to piece its history together.",
-    cardSummary: "What needs to follow an order from one shift to the next? That question shaped the move to Phasio.",
+    cardSummary: "I led the move to Phasio. The next shift can now pick up an order and see what changed without searching across multiple systems.",
     status: "Deployed production system",
     role: "ERP selection, rollout, and ongoing production workflow ownership",
     featured: true,
     topics: ["Manufacturing ERP", "Phasio", "Shop-floor visibility", "Workflow adoption"],
     evidenceLevel: "ERP workflow and job dashboard used in production",
     aiInvolvement: "I used AI-assisted coding on an earlier workflow prototype.",
-    revisionDate: "2026-12-11",
+    revisionDate: "2026-12-17",
     media: {
       kind: "video",
       src: "/assets/control-system-walkthrough.mp4",
@@ -26,13 +26,14 @@ export const workEntries: WorkEntry[] = [
         heading: "What I tried before choosing Phasio",
         paragraphs: [
           "I mapped how an order moved through production and what people needed to know at each step. Then I put a SharePoint pilot into daily use on the floor. That gave me something to evaluate against: could we link records, keep job status current, and leave the next shift enough detail to carry on? I used what we learned in production to compare platforms and chose Phasio.",
-          "I configured the workflow, migrated the production information it needed, and led documentation and training with the floor team. I stayed responsible for the workflow after the rollout, when it had to hold up to real changes in deadlines and priorities.",
+          "Phasio gave me the basic structure. I had to map how we handled an order on the floor and recreate that process in the system. Building the SharePoint tool first helped me decide what to prioritize and roll out the workflow in stages. I migrated the production information, led documentation and training with the team, and stayed responsible for the workflow after rollout.",
         ],
       },
       {
         heading: "What changed on the floor",
         paragraphs: [
-          "The incoming shift could pick up from a recorded handover with order conversations in one place. The team could group parts for nesting by deadline and send scrapped parts back into the print queue so reprints could be planned alongside the rest of the work.",
+          "At shift change, staff can now read the handover and the conversations about an order in one place. They can see what happened and what needs to happen next without checking several systems.",
+          "The team can group parts for nesting by deadline and send scrapped parts back to the print queue alongside new work. We also brought document preparation into the workflow. When an order needs to ship in stages, staff can split a batch into separate shipments.",
           "I built a dashboard that pulls live job data from Phasio through its API. The floor team can use it to prioritize jobs and decide where to put people without opening the ERP. The team still makes the schedule.",
         ],
       },
@@ -116,7 +117,7 @@ export const workEntries: WorkEntry[] = [
     slug: "slip-maker",
     title: "Slip Maker",
     summary:
-      "Turning purchase orders into production slips took time. I wanted a faster first draft that staff could check before using it on the floor.",
+      "Preparing a production slip from a purchase order and part files used to take roughly 20 minutes. With Slip Maker, staff could do it in about 2 minutes, including review.",
     status: "Working internal tool",
     role: "Workflow design, implementation, testing, packaging, and rollout",
     featured: false,
@@ -124,16 +125,22 @@ export const workEntries: WorkEntry[] = [
     evidenceLevel: "Deployed internal tool",
     aiInvolvement:
       "Llama 3.2 performs bounded local extraction. AI assistance also contributed to coding and packaging the application.",
-    revisionDate: "2026-08-30",
+    revisionDate: "2026-12-17",
     currentLimits:
       "Extraction still requires human confirmation, particularly when document structure or language varies.",
     sections: [
       {
+        heading: "Which parts needed a model?",
         paragraphs: [
-          "I built Slip Maker to cut the time it took to turn a purchase order and part files into a production document. The floor still needed a chance to catch errors before anyone used the slip to make parts.",
-          "The tool accepts purchase-order sheets and STL files. Because purchase-order formats vary, I use a locally hosted Llama 3.2 model running through Ollama to extract the order details. Deterministic code generates part thumbnails and structures the information. Staff review the extracted fields and can correct them manually before the tool generates a printable Excel document. AI coding assistance supported implementation and Windows packaging.",
-          "The review mattered on French purchase orders, where the model occasionally put part-level details in the wrong column or misread quantities. In normal use, preparation went from roughly 20 minutes to 2 minutes per document, including review.",
-          "Slip Maker was used by production-floor staff and temporarily supported the digital shop-traveller workflow before the broader production platform replaced that function. It remains available when the document-generation need occurs.",
+          "Purchase orders come in different layouts. I used Llama 3.2 running locally through Ollama to extract order details from those sheets. The part thumbnails came straight from the STL files, so I used code to generate them and lay out the fields for review.",
+          "I used AI coding assistance to implement the tool and package it for Windows.",
+        ],
+      },
+      {
+        heading: "Why staff review mattered",
+        paragraphs: [
+          "On French purchase orders, the model occasionally put part details in the wrong column or misread a quantity. Staff could check and correct the fields before generating the printable Excel slip.",
+          "The floor team used Slip Maker for digital shop travellers until the production platform took over that step. Staff can still use it when they need a standalone document.",
         ],
       },
     ],

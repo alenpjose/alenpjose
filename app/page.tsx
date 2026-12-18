@@ -1,31 +1,33 @@
+import { ProductionMap } from "@/components/production-map";
+import { publishedArticles } from "@/content/writing";
 import Link from "next/link";
-import { EntryCard } from "@/components/entry-card";
 import { ProfessionalTwin } from "@/components/professional-twin";
 import { ResumeLink } from "@/components/resume-link";
-import { projectEntries } from "@/content/projects";
-import { workEntries } from "@/content/work";
 
 export default function Home() {
-  const featuredWork = workEntries.find((entry) => entry.featured)!;
-  const featuredProject = projectEntries.find((entry) => entry.featured)!;
-  const flagshipHref = `/work/${featuredWork.slug}`;
-
   return (
     <>
       <section className="home-hero page-section">
-        <h1>Keeping additive production moving</h1>
-        <p className="lede">I run additive manufacturing production at Designfusion. Keeping a delivery on track often means lining up what we can build with what a supplier can deliver. Problems like that got me building tools for the shop floor.</p>
-        <div className="button-row">
-          <Link className="button button-primary" href={flagshipHref}>See the ERP rollout</Link>
-          <ResumeLink className="button button-secondary">Download résumé</ResumeLink>
+        <h1>I run production and build the systems behind it.</h1>
+        <div>
+          <p className="lede">I lead additive manufacturing production at Designfusion. My work ranges from figuring out whether a part will print reliably to planning deliveries and building software for the floor. I also test where AI can help and where someone needs to check its work.</p>
+          <div className="button-row">
+            <Link className="button button-primary" href="/projects">Independent projects</Link>
+            <ResumeLink className="button button-secondary">Download résumé</ResumeLink>
+          </div>
         </div>
+        <ProductionMap />
       </section>
 
-      <section className="page-section selected-work" aria-labelledby="selected-work-heading">
-        <h2 id="selected-work-heading">Selected work</h2>
-        <div className="card-grid">
-          <EntryCard href={flagshipHref} eyebrow={featuredWork.status} title={featuredWork.title} summary="Before I chose an ERP, I put a smaller system to work on the floor to see what held up across shifts." topics={featuredWork.topics} heading="h3" />
-          <EntryCard href={`/projects/${featuredProject.slug}`} eyebrow={featuredProject.status} title={featuredProject.title} summary={featuredProject.summary} topics={featuredProject.topics} heading="h3" />
+      <section className="page-section field-notes" aria-labelledby="notes-heading">
+        <h2 id="notes-heading">Technical writing</h2>
+        <div>
+          {publishedArticles.map(({ slug, title, takeaway }) => (
+            <Link key={slug} href={`/writing/${slug}`}>
+              <h3>{title} <span aria-hidden="true">→</span></h3>
+              <p>{takeaway}</p>
+            </Link>
+          ))}
         </div>
       </section>
 

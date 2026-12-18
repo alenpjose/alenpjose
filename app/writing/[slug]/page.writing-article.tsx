@@ -24,7 +24,7 @@ export async function generateMetadata(props: ArticlePageProps): Promise<Metadat
 export default async function ArticlePage(props: ArticlePageProps) {
   const article = await findArticle(props);
   return (
-    <article className="page-section detail-page">
+    <article className="page-section detail-page technical-article">
       <Link className="back-link" href="/writing">← Writing</Link>
       <header className="detail-hero">
         <h1>{article.title}</h1>
