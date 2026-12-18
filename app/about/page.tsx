@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { twinIdentity } from "@/content/twin";
 import type { Metadata } from "next";
 import { ResumeLink } from "@/components/resume-link";
@@ -11,14 +12,29 @@ export const metadata: Metadata = {
 };
 
 export default function AboutPage() {
+  const { about, credentials, name } = twinIdentity;
   return <>
     <article className="about-page page-section">
-      <header><h1>For the love of learning</h1></header>
-      <div className="about-prose">
-        {twinIdentity.about.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+      <header>
+        <p className="eyebrow">About {name}</p>
+        <h1>{about.title}</h1>
+      </header>
+      <div className="about-essay">
+        {about.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+        <div className="button-row">
+          <Link className="text-link" href="/work#career">Career history →</Link>
+          <ResumeLink className="text-link">Download résumé ↓</ResumeLink>
+        </div>
       </div>
     </article>
-    <section className="page-section" aria-labelledby="credentials-heading"><p className="eyebrow">Background</p><h2 id="credentials-heading">Education and professional development.</h2><div className="credentials-grid">{twinIdentity.credentials.map(([title, note]) => <div key={title}><strong>{title}</strong><span>{note}</span></div>)}</div></section>
+    <section className="page-section about-credentials" aria-labelledby="credentials-heading">
+      <h2 id="credentials-heading">Education and professional development</h2>
+      <div className="credentials-grid">
+        {credentials.map(([title, note]) => (
+          <div key={title}><strong>{title}</strong><span>{note}</span></div>
+        ))}
+      </div>
+    </section>
     <section className="contact-band page-section" id="contact">
       <div>
         <h2>Let’s continue the conversation</h2>
@@ -26,8 +42,8 @@ export default function AboutPage() {
       </div>
       <div className="contact-links">
         <a href="mailto:alenpjose@gmail.com">alenpjose@gmail.com</a>
-        <a href="https://www.linkedin.com/in/alenpjose" target="_blank" rel="noreferrer">LinkedIn ↗</a>
-        <a href="https://github.com/alenpjose" target="_blank" rel="noreferrer">GitHub ↗</a>
+        <a href="https://www.linkedin.com/in/alenpjose" target="_blank" rel="noreferrer">LinkedIn <span className="outbound" aria-hidden="true">→</span></a>
+        <a href="https://github.com/alenpjose" target="_blank" rel="noreferrer">GitHub <span className="outbound" aria-hidden="true">→</span></a>
         <ResumeLink>Résumé ↓</ResumeLink>
       </div>
     </section>

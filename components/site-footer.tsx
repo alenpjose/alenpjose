@@ -1,3 +1,4 @@
+import { ResumeLink } from "./resume-link";
 import Link from "next/link";
 
 export function SiteFooter() {
@@ -8,12 +9,10 @@ export function SiteFooter() {
         <p>Additive manufacturing leadership grounded in real production.</p>
       </div>
       <nav aria-label="Footer navigation">
-        <Link href="/work">Work</Link>
+        <Link href="/work">Case studies</Link>
         <Link href="/projects">Projects</Link>
         <Link href="/about">About</Link>
-        <a href="/resume.pdf" download="Alen-P-Jose-Resume.pdf">
-          Résumé
-        </a>
+        <ResumeLink>Résumé</ResumeLink>
       </nav>
       <p>Toronto, Canada</p>
     </footer>

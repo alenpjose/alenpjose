@@ -29,7 +29,7 @@ npm test
 
 The home-page section is marked beta and uses a copy-first handoff for ChatGPT. “Copy prompt + profile” fetches the generated profile from the same site and places both the instructions and full source in the visitor's clipboard. “Copy prompt only” remains available for assistants with working web access. ChatGPT opens without query parameters; Claude keeps its working prefilled-prompt link, with full copy as its retrieval fallback. There is no client-side auto-submit code, model API call, key, added dependency, or new third-party script. The existing Vercel Analytics integration is unchanged.
 
-`scripts/build-twin.ts` runs during `prebuild` and `predev` using Node 22's type stripping. It generates `public/twin.md` and `public/llms.txt`, which are ignored by Git and copied into the export. It reads only `content/work.ts`, `content/projects.ts`, and `content/twin.ts`; no résumé extraction or component parsing occurs at build time.
+`scripts/build-twin.ts` runs during `prebuild` and `predev` using Node 22's type stripping. It generates `public/twin.md` and `public/llms.txt`, which are ignored by Git and copied into the export. The profile uses work, project and identity content. The sitemap also uses published articles. The build performs no résumé extraction or component parsing.
 
 The operating scope, role history, About prose, and credentials live in `twinIdentity` in `content/twin.ts`, shared by the pages and the generator. Work and project prose lives in the corresponding typed modules. Alen approved identifying Phasio as the platform used in the manufacturing ERP rollout case study.
 

@@ -22,14 +22,14 @@ export const twinIdentity = {
     title: "Software development skills in progress",
     body: "Coding skills are being developed through certificate courses, books, AI-assisted learning, and projects that apply those skills to practical problems.",
   },
-  profileSummary: "Alen manages additive manufacturing production at Designfusion, with responsibility for production, quality, delivery, supplier schedule alignment, and the systems used on the floor. His background spans applications, nesting, field service, and end-to-end production.",
+  profileSummary: "Alen manages additive manufacturing at Designfusion, where the operation produces approximately 70,000 parts annually. His responsibilities include production planning, quality, delivery, supplier coordination and evaluating equipment and expansion proposals for senior management. His background spans applications, nesting, field service, and end-to-end production.",
   progression: [
     {
       date: "July 2026 to present",
       title: "Production Manager",
       place: "Designfusion Inc.",
       paragraphs: [
-        "I plan production and staffing across several additive technologies and work with the team on shift coverage, training, and what to do when a job falls behind. I’m responsible for quality acceptance, maintenance, materials, and inventory as well as the systems we use to keep track of the work. When the floor needs new equipment or software, I make the recommendation for senior management to approve.",
+        "My team runs production across several additive technologies. I plan staffing, coordinate training and work with the team to recover jobs that fall behind schedule. My responsibilities also include quality acceptance, maintenance, materials, inventory and production tracking. When the floor needs new equipment or software, I make the recommendation for senior management to approve.",
       ],
     },
     {
@@ -45,16 +45,19 @@ export const twinIdentity = {
       title: "Student Researcher",
       place: "ARIES Lab, Centennial College",
       paragraphs: [
-        "I supported aerospace-related DMLS research using Altair Inspire. I worked on topology optimization and checked FEA results against hand calculations, alongside technical documentation, planning for physical validation, and work on fixtures and jigs.",
+        "At ARIES Lab, I used Altair Inspire for topology optimization in aerospace DMLS research and checked FEA results against hand calculations. The role also covered technical documentation, planning for physical validation, and work on fixtures and jigs.",
       ],
     },
   ],
-  about: [
-    "Questions have driven humanity toward progress, and they have had the same effect on me as an individual. Learning, whether it is needed to adapt, improve, correct, or absorb something unfamiliar, remains a basic driver of progress.",
-    "When I encounter something I do not understand, I begin by identifying the gaps. This often means taking apart assumptions, understanding what is missing, and rebuilding the pieces into a clearer view of the whole. Making a tool run is useful, but understanding why it works, where it fails, and when it should not be used matters more.",
-    "My mechanical-engineering background shaped how I approach physical systems and technical requirements. Additive manufacturing connected that foundation with design, materials, equipment, post-processing, production planning, customer education, and operating judgment. Software and AI are becoming additional ways to work on those systems, not replacements for understanding them.",
-    "It is easy for a documented process to drift away from the way work is actually performed. I try to identify those points through observation and introspection, then improve the system recursively until it reflects the real flow. That approach applies to machines, workflows, people, and organizations.",
-  ],
+  about: {
+    title: "For the love of learning",
+    paragraphs: [
+      "Questions have driven humanity toward progress, and they have had the same effect on me as an individual. Learning, whether it is needed to adapt, improve, correct, or absorb something unfamiliar, remains a basic driver of progress.",
+      "When I encounter something I do not understand, I begin by identifying the gaps. This often means taking apart assumptions, understanding what is missing, and rebuilding the pieces into a clearer view of the whole. Making a tool run is useful, but understanding why it works, where it fails, and when it should not be used matters more.",
+      "My mechanical-engineering background shaped how I approach physical systems and technical requirements. Additive manufacturing connected that foundation with design, materials, equipment, post-processing, production planning, customer education, and operating judgment. Software and AI are becoming additional ways to work on those systems, not replacements for understanding them.",
+      "It is easy for a documented process to drift away from the way work is actually performed. I try to identify those points through observation and introspection, then improve the system recursively until it reflects the real flow. That approach applies to machines, workflows, people, and organizations.",
+    ],
+  },
   credentials: [
   ["Bachelor of Engineering, Mechanical Engineering", "MG University · WES Canadian equivalency"],
   ["Mechanical Engineering Technology: Design", "Centennial College · High Honours"],
