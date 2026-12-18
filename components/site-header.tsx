@@ -42,7 +42,7 @@ export function SiteHeader({ showWriting }: { showWriting: boolean }) {
           className={`primary-navigation${open ? " is-open" : ""}`}
           aria-label="Primary navigation"
         >
-          {(showWriting ? [...links, { href: "/writing", label: "Writing" }] : links).map((link) => (
+          {(showWriting && pathname !== "/about" ? [...links, { href: "/writing", label: "Writing" }] : links).map((link) => (
             <Link
               key={link.href}
               href={link.href}

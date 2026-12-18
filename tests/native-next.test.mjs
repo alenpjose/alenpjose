@@ -55,7 +55,7 @@ test("static Next.js portfolio routes", { timeout: 90_000 }, async () => {
     await waitForServer(server, () => output);
 
     const routes = new Map([
-      ["/", "I lead manufacturing operations"],
+      ["/", "I run production and build the systems behind it"],
       ["/work", "Additive manufacturing operations"],
       ["/work/additive-application-judgment", "The printer alone does not determine"],
       ["/work/production-workflow-control", "Leading a manufacturing ERP rollout"],
@@ -100,15 +100,30 @@ test("static Next.js portfolio routes", { timeout: 90_000 }, async () => {
     assert.equal(await versionedProfile.text(), await (await fetch(`${baseUrl}/twin.md`)).text());
 
     const home = await (await fetch(baseUrl)).text();
-    assert.match(home, /href="\/work\/production-workflow-control">See the ERP rollout<\/a>/);
+    assert.ok(home.includes('href="/projects">Independent projects</a>'));
     assert.match(home, /href="\/resume.pdf" download="Alen Jose Resume.pdf">Download résumé<\/a>/);
     assert.match(home, /Production Manager · Toronto, Canada/);
     assert.match(home, /href="\/#contact"/);
     assert.match(home, /approximately 70,000 parts a year/);
     assert.match(home, /href="\/work\/production-leadership"/);
-    const journey = ["Leading a manufacturing ERP rollout", "Maintenance and error traceability",
+    const map = home.match(/<nav class="production-map".*?<\/nav>/s)?.[0];
+    assert.ok(map);
+    const destinations = [...map.matchAll(/href="([^"]+)"/g)].map((match) => match[1]);
+    const caseLinks = [...home.matchAll(/<a [^>]*href="(\/work\/[^"]+)"/g)].map((match) => match[1]);
+    assert.deepEqual(caseLinks, [...new Set(destinations)], "Each case study should appear only once, in the diagram");
+    assert.deepEqual(new Set(destinations), new Set([...routes.keys()].filter((path) => path.startsWith("/work/"))));
+    for (const article of publishedArticles) {
+      assert.ok(home.includes(`href="/writing/${article.slug}"`));
+      const page = await (await fetch(`${baseUrl}/writing/${article.slug}`)).text();
+      assert.ok(page.includes(article.title));
+      for (const section of article.sections) {
+        if (section.heading) assert.ok(page.includes(section.heading));
+      }
+    }
+
+    const journey = ["Technical writing",
       "AI and automation on the shop floor", "An in-house ERP prototype", "Keeping order data local", "A live shift handover",
-      "Career progression", "UtilityOps Readiness", "Professional profile · Beta"];
+      "Career progression", "Professional profile · Beta"];
     let previous = -1;
     for (const label of journey) {
       const position = home.indexOf(label);
@@ -122,6 +137,7 @@ test("static Next.js portfolio routes", { timeout: 90_000 }, async () => {
     const walkthrough = erp.indexOf("<video");
     const disclosures = erp.indexOf('<details class="case-evidence"');
     assert.match(erp, /At shift change, the next person needed to know/);
+    assert.match(erp, /split a batch into separate shipments/);
     assert.ok(dashboard > erp.indexOf("I built a dashboard that pulls live job data"));
     assert.ok(dashboard < walkthroughCaption && walkthroughCaption < walkthrough && disclosures > walkthrough);
 

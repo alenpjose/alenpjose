@@ -1,58 +1,34 @@
-import Image from "next/image";
-import { FactoryFloor } from "@/components/factory-floor";
+import { automationProjects } from "@/content/automation";
 import { twinIdentity } from "@/content/twin";
+import { ProductionMap } from "@/components/production-map";
+import { publishedArticles } from "@/content/writing";
 import Link from "next/link";
-import { EntryCard } from "@/components/entry-card";
 import { ProfessionalTwin } from "@/components/professional-twin";
 import { ResumeLink } from "@/components/resume-link";
-import { automationProjects } from "@/content/automation";
-import { projectEntries } from "@/content/projects";
-import { workEntries } from "@/content/work";
 
 export default function Home() {
-  const featuredWork = workEntries.find((entry) => entry.featured)!;
-  const featuredProject = projectEntries.find((entry) => entry.featured)!;
-  const flagshipHref = `/work/${featuredWork.slug}`;
-
   return (
     <>
       <section className="home-hero page-section">
+        <h1>I run production and build the systems behind it.</h1>
         <div>
           <p className="eyebrow">Production Manager · Toronto, Canada</p>
-          <h1>I lead manufacturing operations and build the systems behind them.</h1>
-          <p className="lede">At Designfusion, my team produces approximately 70,000 parts a year across several additive manufacturing technologies. I manage scheduling, staffing, supplier coordination and quality.</p>
+          <p className="lede">At Designfusion, my team produces approximately 70,000 parts a year across several additive manufacturing technologies. I manage scheduling, staffing, suppliers and quality. I also build software for the people doing the work.</p>
           <div className="button-row">
-            <Link className="button button-primary" href={flagshipHref}>See the ERP rollout</Link>
+            <Link className="button button-primary" href="/projects">Independent projects</Link>
             <ResumeLink className="button button-secondary">Download résumé</ResumeLink>
-            <a className="text-link" href="https://www.linkedin.com/in/alenpjose">LinkedIn <span className="outbound" aria-hidden="true">→</span></a>
           </div>
         </div>
-        <FactoryFloor />
+        <ProductionMap />
       </section>
 
-      <section className="page-section selected-work" aria-labelledby="selected-work-heading">
-        <h2 id="selected-work-heading">Selected case studies</h2>
-        <article className="spotlight">
-          <div>
-            <p className="eyebrow">{featuredWork.status}</p>
-            <h3>{featuredWork.title}</h3>
-            <p>{featuredWork.cardSummary}</p>
-            <Link className="text-link" href={flagshipHref}>Explore the Phasio rollout →</Link>
-          </div>
-          {featuredWork.media?.kind === "video" && (
-            <figure>
-              <video controls playsInline preload="none" poster={featuredWork.media.poster}
-                src={featuredWork.media.src} aria-label={featuredWork.media.alt} />
-              <figcaption>{featuredWork.media.caption}</figcaption>
-            </figure>
-          )}
-        </article>
-        <div className="case-list">
-          {workEntries.filter(entry => !entry.featured).map(entry => (
-            <Link key={entry.slug} href={`/work/${entry.slug}`}>
-              <h3>{entry.title}</h3>
-              <p>{entry.cardSummary}</p>
-              <span aria-hidden="true">→</span>
+      <section className="page-section field-notes" aria-labelledby="notes-heading">
+        <h2 id="notes-heading">Technical writing</h2>
+        <div>
+          {publishedArticles.map(({ slug, title, takeaway }) => (
+            <Link key={slug} href={`/writing/${slug}`}>
+              <h3>{title} <span aria-hidden="true">→</span></h3>
+              <p>{takeaway}</p>
             </Link>
           ))}
         </div>
@@ -84,17 +60,6 @@ export default function Home() {
           ))}
         </div>
         <Link className="text-link" href="/work#career">See responsibilities by role →</Link>
-      </section>
-
-      <section className="page-section experiments">
-        <h2>Independent projects</h2>
-        <div>
-          <EntryCard href={`/projects/${featuredProject.slug}`} eyebrow={featuredProject.status} title={featuredProject.title} summary={featuredProject.summary} topics={featuredProject.topics} heading="h3" />
-          {featuredProject.media?.sources?.[0] && (
-            <Image src={featuredProject.media.sources[0]} width={1536} height={752} alt={featuredProject.media.alt} />
-          )}
-        </div>
-        <Link className="text-link" href="/projects">All independent projects →</Link>
       </section>
 
       <ProfessionalTwin />

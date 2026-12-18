@@ -13,7 +13,7 @@ export const workEntries: WorkEntry[] = [
     topics: ["Manufacturing ERP", "Phasio", "Shop-floor visibility", "Workflow adoption"],
     evidenceLevel: "ERP workflow and job dashboard used in production",
     aiInvolvement: "I used AI-assisted coding on an earlier workflow prototype.",
-    revisionDate: "2026-12-13",
+    revisionDate: "2026-12-17",
     media: {
       kind: "video",
       src: "/assets/control-system-walkthrough.mp4",
@@ -40,9 +40,11 @@ export const workEntries: WorkEntry[] = [
       {
         heading: "Moving the team onto Phasio",
         paragraphs: [
+          "Phasio gave me the basic structure. I had to map how we handled an order on the floor and recreate that process in the system. Building the SharePoint tool first helped me decide what to prioritize and roll out the workflow in stages.",
           "Regular discussions with the people doing the work helped identify which steps were useful and which added clutter. Once we agreed on the simplest reliable way to handle an order, I configured Phasio to make that path the default.",
           "Training followed the same steps people would use on shift. I migrated the production records, trained the team and made the documented workflow available for everyone to reference.",
-          "Each shift could now pick up a recorded handover, review the order conversation, group parts for nesting by deadline and return scrapped parts to the print queue. After launch, I remained responsible for adapting the workflow as priorities changed.",
+          "Each shift could now read the handover and order conversation without searching across multiple systems. The team could group parts for nesting by deadline and return scrapped parts to the print queue.",
+          "We also brought document preparation into the workflow. When an order needs to ship in stages, staff can split a batch into separate shipments. After launch, I remained responsible for adapting the workflow as priorities changed.",
         ],
       },
       {
@@ -193,7 +195,7 @@ export const workEntries: WorkEntry[] = [
     slug: "slip-maker",
     title: "Slip Maker",
     summary:
-      "How much of a production slip could we automate while giving staff a chance to catch errors before printing?",
+      "Preparing a production slip from a purchase order and part files used to take roughly 20 minutes. With Slip Maker, staff could do it in about 2 minutes, including review.",
     cardSummary: "Slip Maker cut preparation time from roughly 20 minutes to 2 per document. That includes the time staff spent checking quantities and correcting order details.",
     status: "Working internal tool",
     role: "Workflow design, implementation, testing, packaging, and rollout",
@@ -202,21 +204,22 @@ export const workEntries: WorkEntry[] = [
     evidenceLevel: "Deployed internal tool",
     aiInvolvement:
       "Llama 3.2 performs bounded local extraction. AI assistance also contributed to coding and packaging the application.",
-    revisionDate: "2026-12-13",
+    revisionDate: "2026-12-17",
     currentLimits:
       "Extraction still requires human confirmation, particularly when document structure or language varies.",
     sections: [
       {
         paragraphs: [
-          "I built Slip Maker to cut the time it took to turn a purchase order and part files into a production document. The floor still needed a chance to catch errors before anyone used the slip to make parts.",
-          "The tool accepts purchase-order sheets and STL files. Because purchase-order formats vary, I use a locally hosted Llama 3.2 model running through Ollama to extract the order details. Deterministic code generates part thumbnails and structures the information. Staff review the extracted fields and can correct them manually before the tool generates a printable Excel document. AI coding assistance supported implementation and Windows packaging.",
+          "Purchase orders come in different layouts, and customer documents needed to stay on site. I ran Llama 3.2 locally through Ollama to extract the order details. The part thumbnails came straight from the STL files, so I used code to generate them and lay out the fields for review.",
+          "I used AI coding assistance to implement the tool and package it for Windows.",
+          "Staff check the extracted fields before generating the printable Excel slip.",
         ],
       },
       {
         heading: "When to switch to manual entry",
         paragraphs: [
           "A missing finishing instruction or an incorrect quantity can be corrected during review. When an order arrives as an unstructured block of text, staff can skip extraction and enter the details manually.",
-          "The review mattered on French purchase orders, where the model occasionally put part-level details in the wrong column or misread quantities. In normal use, preparation went from roughly 20 minutes to 2 minutes per document, including review.",
+          "The review mattered on French purchase orders, where the model occasionally put part-level details in the wrong column or misread quantities.",
           "Slip Maker was used by production-floor staff and temporarily supported the digital shop-traveller workflow before the broader production platform replaced that function. It remains available when the document-generation need occurs.",
         ],
       },
